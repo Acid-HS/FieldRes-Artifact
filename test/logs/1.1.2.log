@@ -1,0 +1,256 @@
+=== EXPERIMENT LOG: 2026-04-21 15:55:02.132448 ===
+
+[[TOOL_START: rapx]]
+STDOUT:
+warning: Double free detected.
+  --> src/main.rs:5:1
+   |
+ 5 | / fn main() {
+ 6 | |     let leaf = Box::new(1);
+ 7 | |     let raw_ptr: *mut i32 = Box::into_raw(leaf);
+ 8 | |     unsafe{
+ 9 | |         let r = Box::from_raw(raw_ptr);
+10 | |
+11 | |         drop(raw_ptr);
+12 | |         
+13 | |         //println!("{:?}", &*r);
+14 | |     }
+15 | | }
+   | |_- Double free (confidence 50%): Location in file src/main.rs line 5.
+    | MIR detail: Value _7(_, src/main.rs:11) and _4(r, src/main.rs:9) are alias.
+    | MIR detail: _7(_, src/main.rs:11) is dropped at BB3(src/main.rs:11); _4(r, src/main.rs:9) is dropped at BB4(src/main.rs:14).
+   |
+warning: Double free detected during unwinding.
+  --> src/main.rs:5:1
+   |
+ 5 | / fn main() {
+ 6 | |     let leaf = Box::new(1);
+ 7 | |     let raw_ptr: *mut i32 = Box::into_raw(leaf);
+ 8 | |     unsafe{
+ 9 | |         let r = Box::from_raw(raw_ptr);
+10 | |
+11 | |         drop(raw_ptr);
+12 | |         
+13 | |         //println!("{:?}", &*r);
+14 | |     }
+15 | | }
+   | |_- Double free (confidence 50%): Location in file src/main.rs line 5.
+    | MIR detail: Value _7(_, src/main.rs:11) and _4(r, src/main.rs:9) are alias.
+    | MIR detail: _7(_, src/main.rs:11) is dropped at BB3(src/main.rs:11); _4(r, src/main.rs:9) is dropped at BB6(src/main.rs:14).
+   |
+
+STDERR:
+    Checking sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+15:55:02|RAP|INFO|: Start analysis with RAPx.
+warning: unused import: `std::ptr`
+ --> src/main.rs:4:5
+  |
+4 | use std::ptr;
+  |     ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `r`
+ --> src/main.rs:9:13
+  |
+9 |         let r = Box::from_raw(raw_ptr);
+  |             ^ help: if this is intentional, prefix it with an underscore: `_r`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: calls to `std::mem::drop` with a value that implements `Copy` does nothing
+  --> src/main.rs:11:9
+   |
+11 |         drop(raw_ptr);
+   |         ^^^^^-------^
+   |              |
+   |              argument has type `*mut i32`
+   |
+   = note: `#[warn(dropping_copy_types)]` on by default
+help: use `let _ = ...` to ignore the expression or result
+   |
+11 -         drop(raw_ptr);
+11 +         let _ = raw_ptr;
+   |
+
+15:55:02|RAP|INFO|: ================================
+15:55:02|RAP|INFO|: Aliases found: {DefId(3:137 ~ alloc[9043]::alloc::{impl#0}::alloc_impl): MopFnAliasPairs { arg_size: 3, alias_set: {} }, DefId(2:27123 ~ core[b783]::ptr::non_null::{impl#3}::new_unchecked::precondition_check): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:671 ~ alloc[9043]::boxed::{impl#0}::new): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(2:2357 ~ core[b783]::mem::drop): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:748 ~ alloc[9043]::boxed::{impl#8}::into_raw): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(3:146 ~ alloc[9043]::alloc::exchange_malloc): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(3:746 ~ alloc[9043]::boxed::{impl#8}::from_raw): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:4 ~ sf_test[7453]::main): MopFnAliasPairs { arg_size: 0, alias_set: {} }}
+15:55:02|RAP|INFO|: Find a double free bug 4 during unwinding; add to records.
+15:55:02|RAP|INFO|: Find a double free bug 4; add to records.
+15:55:02|RAP|WARN|: Double free detected in function "main"
+15:55:02|RAP|WARN|: Double free detected in function "main"
+warning: `sf_test` (bin "sf_test") generated 3 warnings (run `cargo fix --bin "sf_test" -p sf_test` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.39s
+
+[[TOOL_END: rapx]]
+
+[[TOOL_START: safedrop]]
+STDOUT:
+
+STDERR:
+warning: unused import: `std::ptr`
+ --> src/main.rs:4:5
+  |
+4 | use std::ptr;
+  |     ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused variable: `r`
+ --> src/main.rs:9:13
+  |
+9 |         let r = Box::from_raw(raw_ptr);
+  |             ^ help: if this is intentional, prefix it with an underscore: `_r`
+  |
+  = note: `#[warn(unused_variables)]` on by default
+
+warning: 2 warnings emitted
+
+
+[[TOOL_END: safedrop]]
+
+[[TOOL_START: charon_rudra]]
+STDOUT:
+2026-04-21 15:55:04.860419 |INFO | [rudra-progress] UnsafeDataflow analysis started
+2026-04-21 15:55:04.860558 |INFO | [rudra-progress] UnsafeDataflow analysis finished
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+warning: unused import: `std::ptr`
+ --> src/main.rs:4:5
+  |
+4 | use std::ptr;
+  |     ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused variable: `r`
+ --> src/main.rs:9:13
+  |
+9 |         let r = Box::from_raw(raw_ptr);
+  |             ^ help: if this is intentional, prefix it with an underscore: `_r`
+  |
+  = note: `#[warn(unused_variables)]` on by default
+
+warning: `sf_test` (bin "sf_test") generated 2 warnings (run `cargo fix --bin "sf_test"` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.46s
+
+[[TOOL_END: charon_rudra]]
+
+[[TOOL_START: miri]]
+STDOUT:
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running `/Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/bin/cargo-miri runner target/miri/aarch64-apple-darwin/debug/sf_test`
+warning: unused import: `std::ptr`
+ --> src/main.rs:4:5
+  |
+4 | use std::ptr;
+  |     ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `r`
+ --> src/main.rs:9:13
+  |
+9 |         let r = Box::from_raw(raw_ptr);
+  |             ^ help: if this is intentional, prefix it with an underscore: `_r`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: calls to `std::mem::drop` with a value that implements `Copy` does nothing
+  --> src/main.rs:11:9
+   |
+11 |         drop(raw_ptr);
+   |         ^^^^^-------^
+   |              |
+   |              argument has type `*mut i32`
+   |
+   = note: `#[warn(dropping_copy_types)]` on by default
+help: use `let _ = ...` to ignore the expression or result
+   |
+11 -         drop(raw_ptr);
+11 +         let _ = raw_ptr;
+   |
+
+
+[[TOOL_END: miri]]
+
+[[TOOL_START: kani]]
+STDOUT:
+Kani Rust Verifier 0.65.0 (cargo plugin)
+warning: unused import: `std::ptr`
+ --> src/main.rs:4:5
+  |
+4 | use std::ptr;
+  |     ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused variable: `r`
+ --> src/main.rs:9:13
+  |
+9 |         let r = Box::from_raw(raw_ptr);
+  |             ^ help: if this is intentional, prefix it with an underscore: `_r`
+  |
+  = note: `#[warn(unused_variables)]` on by default
+
+warning: calls to `std::mem::drop` with a value that implements `Copy` does nothing
+  --> src/main.rs:11:9
+   |
+11 |         drop(raw_ptr);
+   |         ^^^^^-------^
+   |              |
+   |              argument has type `*mut i32`
+   |
+   = note: `#[warn(dropping_copy_types)]` on by default
+help: use `let _ = ...` to ignore the expression or result
+   |
+11 -         drop(raw_ptr);
+11 +         let _ = raw_ptr;
+   |
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (2)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+Checking harness kani_harness...
+
+VERIFICATION RESULT:
+ ** 0 of 64 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.040048458s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.40s
+
+[[TOOL_END: kani]]
+
+
+
+============================================================
+### INDIVIDUAL TOOL ANALYSIS REPORT ###
+============================================================
+
+[RAPX]:
+  - Double Free (confidence): 2
+  - Use-After-Free (confidence): 0
+[SAFEDROP]:
+  - Double Free (occurs lines): 0
+  - Use After Free (occurs lines): 0
+[CHARON_RUDRA]:
+  - No color tags found.
+[MIRI]:
+  - Undefined Behavior detections: 0
+[KANI]:
+  - Total Failed Checks: 0

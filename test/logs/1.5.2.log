@@ -1,0 +1,148 @@
+=== EXPERIMENT LOG: 2026-04-15 22:53:59.763541 ===
+
+[[TOOL_START: rapx]]
+STDOUT:
+
+STDERR:
+    Checking sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+22:54:00|RAP|INFO|: Start analysis with RAPx.
+warning: unused variable: `r3`
+  --> src/main.rs:10:13
+   |
+10 |         let r3:&Box<i32> = std::mem::transmute(&r2);
+   |             ^^ help: if this is intentional, prefix it with an underscore: `_r3`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+22:54:00|RAP|INFO|: ================================
+22:54:00|RAP|INFO|: Aliases found: {DefId(3:137 ~ alloc[9043]::alloc::{impl#0}::alloc_impl): MopFnAliasPairs { arg_size: 3, alias_set: {} }, DefId(2:27123 ~ core[b783]::ptr::non_null::{impl#3}::new_unchecked::precondition_check): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:671 ~ alloc[9043]::boxed::{impl#0}::new): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(0:3 ~ sf_test[7453]::main): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(2:2357 ~ core[b783]::mem::drop): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:748 ~ alloc[9043]::boxed::{impl#8}::into_raw): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(3:146 ~ alloc[9043]::alloc::exchange_malloc): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(3:746 ~ alloc[9043]::boxed::{impl#8}::from_raw): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }}
+warning: `sf_test` (bin "sf_test") generated 1 warning (run `cargo fix --bin "sf_test" -p sf_test` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.40s
+
+[[TOOL_END: rapx]]
+
+[[TOOL_START: safedrop]]
+STDOUT:
+
+STDERR:
+warning: unused variable: `r3`
+  --> src/main.rs:10:13
+   |
+10 |         let r3:&Box<i32> = std::mem::transmute(&r2);
+   |             ^^ help: if this is intentional, prefix it with an underscore: `_r3`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: 1 warning emitted
+
+
+[[TOOL_END: safedrop]]
+
+[[TOOL_START: charon_rudra]]
+STDOUT:
+2026-04-15 22:54:01.969860 |INFO | [rudra-progress] UnsafeDataflow analysis started
+2026-04-15 22:54:01.969984 |INFO | [rudra-progress] UnsafeDataflow analysis finished
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+warning: unused variable: `r3`
+  --> src/main.rs:10:13
+   |
+10 |         let r3:&Box<i32> = std::mem::transmute(&r2);
+   |             ^^ help: if this is intentional, prefix it with an underscore: `_r3`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: `sf_test` (bin "sf_test") generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.40s
+Info (UnsafeDataflow:/Transmute): Potential unsafe dataflow issue in `sf_test::main`
+-> src/main.rs:4:0-16:1
+fn main() {
+    let leaf = Box::new(1);
+    let raw_ptr = [0m[36mBox::into_raw(leaf)[0m;
+    unsafe{
+        let r1 = Box::from_raw(raw_ptr);
+        let r2:&Box<i32> = [0m[33mstd::mem::transmute(&r1)[0m;
+        let r3:&Box<i32> = [0m[33mstd::mem::transmute(&r2)[0m;
+
+        [0m[36mdrop(r1)[0m;
+
+        //println!("{:?}", &*r2);
+    }
+[0m
+
+[[TOOL_END: charon_rudra]]
+
+[[TOOL_START: miri]]
+STDOUT:
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running `/Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/bin/cargo-miri runner target/miri/aarch64-apple-darwin/debug/sf_test`
+warning: unused variable: `r3`
+  --> src/main.rs:10:13
+   |
+10 |         let r3:&Box<i32> = std::mem::transmute(&r2);
+   |             ^^ help: if this is intentional, prefix it with an underscore: `_r3`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+
+[[TOOL_END: miri]]
+
+[[TOOL_START: kani]]
+STDOUT:
+Kani Rust Verifier 0.65.0 (cargo plugin)
+warning: unused variable: `r3`
+  --> src/main.rs:10:13
+   |
+10 |         let r3:&Box<i32> = std::mem::transmute(&r2);
+   |             ^^ help: if this is intentional, prefix it with an underscore: `_r3`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (2)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+Checking harness kani_harness...
+
+VERIFICATION RESULT:
+ ** 0 of 64 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.03884783s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.36s
+
+[[TOOL_END: kani]]
+
+
+
+============================================================
+### INDIVIDUAL TOOL ANALYSIS REPORT ###
+============================================================
+
+[RAPX]:
+  - Double Free (confidence): 0
+  - Use-After-Free (confidence): 0
+[SAFEDROP]:
+  - Double Free (occurs lines): 0
+  - Use After Free (occurs lines): 0
+[CHARON_RUDRA]:
+  - Colored Output Statistics:
+    * Cyan: 2 tags
+    * Yellow: 2 tags
+[MIRI]:
+  - Undefined Behavior detections: 0
+[KANI]:
+  - Total Failed Checks: 0

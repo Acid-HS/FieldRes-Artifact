@@ -1,0 +1,238 @@
+=== EXPERIMENT LOG: 2026-04-15 17:25:43.897855 ===
+
+[[TOOL_START: rapx]]
+STDOUT:
+warning: Double free detected.
+  --> src/main.rs:4:1
+   |
+ 4 | / fn main() {
+ 5 | |     let leaf = Box::new(1);
+ 6 | |     let raw_ptr: *mut i32 = Box::into_raw(leaf);
+ 7 | |     unsafe{
+ 8 | |         let r1 = Box::from_raw(raw_ptr);
+ 9 | |         let r2 = Box::from_raw(raw_ptr);    
+10 | |     }
+11 | | }
+   | |_- Double free (confidence 50%): Location in file src/main.rs line 4.
+    | MIR detail: Value _6(r2, src/main.rs:9) and _4(r1, src/main.rs:8) are alias.
+    | MIR detail: _6(r2, src/main.rs:9) is dropped at BB4(src/main.rs:10); _4(r1, src/main.rs:8) is dropped at BB5(src/main.rs:10).
+   |
+warning: Double free detected during unwinding.
+  --> src/main.rs:4:1
+   |
+ 4 | / fn main() {
+ 5 | |     let leaf = Box::new(1);
+ 6 | |     let raw_ptr: *mut i32 = Box::into_raw(leaf);
+ 7 | |     unsafe{
+ 8 | |         let r1 = Box::from_raw(raw_ptr);
+ 9 | |         let r2 = Box::from_raw(raw_ptr);    
+10 | |     }
+11 | | }
+   | |_- Double free (confidence 50%): Location in file src/main.rs line 4.
+    | MIR detail: Value _6(r2, src/main.rs:9) and _4(r1, src/main.rs:8) are alias.
+    | MIR detail: _6(r2, src/main.rs:9) is dropped at BB4(src/main.rs:10); _4(r1, src/main.rs:8) is dropped at BB7(src/main.rs:10).
+   |
+
+STDERR:
+    Checking sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+17:25:44|RAP|INFO|: Start analysis with RAPx.
+warning: unused variable: `r1`
+ --> src/main.rs:8:13
+  |
+8 |         let r1 = Box::from_raw(raw_ptr);
+  |             ^^ help: if this is intentional, prefix it with an underscore: `_r1`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `r2`
+ --> src/main.rs:9:13
+  |
+9 |         let r2 = Box::from_raw(raw_ptr);    
+  |             ^^ help: if this is intentional, prefix it with an underscore: `_r2`
+
+17:25:44|RAP|INFO|: ================================
+17:25:44|RAP|INFO|: Aliases found: {DefId(0:3 ~ sf_test[7453]::main): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(3:137 ~ alloc[9043]::alloc::{impl#0}::alloc_impl): MopFnAliasPairs { arg_size: 3, alias_set: {} }, DefId(3:146 ~ alloc[9043]::alloc::exchange_malloc): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:27123 ~ core[b783]::ptr::non_null::{impl#3}::new_unchecked::precondition_check): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:671 ~ alloc[9043]::boxed::{impl#0}::new): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(3:748 ~ alloc[9043]::boxed::{impl#8}::into_raw): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(3:746 ~ alloc[9043]::boxed::{impl#8}::from_raw): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }}
+17:25:44|RAP|INFO|: Find a double free bug 4 during unwinding; add to records.
+17:25:44|RAP|INFO|: Find a double free bug 4; add to records.
+17:25:44|RAP|WARN|: Double free detected in function "main"
+17:25:44|RAP|WARN|: Double free detected in function "main"
+warning: `sf_test` (bin "sf_test") generated 2 warnings (run `cargo fix --bin "sf_test" -p sf_test` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.37s
+
+[[TOOL_END: rapx]]
+
+[[TOOL_START: safedrop]]
+STDOUT:
+=================================
+Function:DefId(0:3 ~ main[c99d]::main);DefIndex(3)
+Double Free Bugs Exist:
+occurs in src/main.rs:10:5: 10:6 (#0)
+
+
+
+STDERR:
+warning: unused variable: `r1`
+ --> src/main.rs:8:13
+  |
+8 |         let r1 = Box::from_raw(raw_ptr);
+  |             ^^ help: if this is intentional, prefix it with an underscore: `_r1`
+  |
+  = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `r2`
+ --> src/main.rs:9:13
+  |
+9 |         let r2 = Box::from_raw(raw_ptr);    
+  |             ^^ help: if this is intentional, prefix it with an underscore: `_r2`
+
+warning: 2 warnings emitted
+
+
+[[TOOL_END: safedrop]]
+
+[[TOOL_START: charon_rudra]]
+STDOUT:
+2026-04-15 17:25:46.055539 |INFO | [rudra-progress] UnsafeDataflow analysis started
+2026-04-15 17:25:46.055638 |INFO | [rudra-progress] UnsafeDataflow analysis finished
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+warning: unused variable: `r1`
+ --> src/main.rs:8:13
+  |
+8 |         let r1 = Box::from_raw(raw_ptr);
+  |             ^^ help: if this is intentional, prefix it with an underscore: `_r1`
+  |
+  = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `r2`
+ --> src/main.rs:9:13
+  |
+9 |         let r2 = Box::from_raw(raw_ptr);    
+  |             ^^ help: if this is intentional, prefix it with an underscore: `_r2`
+
+warning: `sf_test` (bin "sf_test") generated 2 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.35s
+
+[[TOOL_END: charon_rudra]]
+
+[[TOOL_START: miri]]
+STDOUT:
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running `/Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/bin/cargo-miri runner target/miri/aarch64-apple-darwin/debug/sf_test`
+warning: unused variable: `r1`
+ --> src/main.rs:8:13
+  |
+8 |         let r1 = Box::from_raw(raw_ptr);
+  |             ^^ help: if this is intentional, prefix it with an underscore: `_r1`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `r2`
+ --> src/main.rs:9:13
+  |
+9 |         let r2 = Box::from_raw(raw_ptr);    
+  |             ^^ help: if this is intentional, prefix it with an underscore: `_r2`
+
+error: Undefined Behavior: memory access failed: alloc280 has been freed, so this pointer is dangling
+    --> /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/boxed.rs:1930:17
+     |
+1930 |                 self.1.deallocate(From::from(ptr.cast()), layout);
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Undefined Behavior occurred here
+     |
+     = help: this indicates a bug in the program: it performed an invalid operation, and caused Undefined Behavior
+     = help: see https://doc.rust-lang.org/nightly/reference/behavior-considered-undefined.html for further information
+help: alloc280 was allocated here:
+    --> src/main.rs:5:16
+     |
+   5 |     let leaf = Box::new(1);
+     |                ^^^^^^^^^^^
+help: alloc280 was deallocated here:
+    --> src/main.rs:10:5
+     |
+  10 |     }
+     |     ^
+     = note: stack backtrace:
+             0: <std::boxed::Box<i32> as std::ops::Drop>::drop
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/boxed.rs:1930:17: 1930:66
+             1: std::ptr::drop_in_place::<std::boxed::Box<i32>> - shim(Some(std::boxed::Box<i32>))
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/ptr/mod.rs:810:1: 812:25
+             2: main
+                 at src/main.rs:10:5: 10:6
+
+note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace
+
+error: aborting due to 1 previous error; 2 warnings emitted
+
+
+[[TOOL_END: miri]]
+
+[[TOOL_START: kani]]
+STDOUT:
+Kani Rust Verifier 0.65.0 (cargo plugin)
+warning: unused variable: `r1`
+ --> src/main.rs:8:13
+  |
+8 |         let r1 = Box::from_raw(raw_ptr);
+  |             ^^ help: if this is intentional, prefix it with an underscore: `_r1`
+  |
+  = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `r2`
+ --> src/main.rs:9:13
+  |
+9 |         let r2 = Box::from_raw(raw_ptr);    
+  |             ^^ help: if this is intentional, prefix it with an underscore: `_r2`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (2)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+Checking harness kani_harness...
+
+VERIFICATION RESULT:
+ ** 2 of 64 failed (1 unreachable)
+Failed Checks: free argument must be NULL or valid pointer
+ File: "/Users/anonynous/.kani/kani-0.65.0/library/kani/kani_lib.c", line 87, in __rust_dealloc
+Failed Checks: double free
+ File: "/Users/anonynous/.kani/kani-0.65.0/library/kani/kani_lib.c", line 87, in __rust_dealloc
+
+VERIFICATION:- FAILED
+Verification Time: 0.057404917s
+
+Manual Harness Summary:
+Verification failed for - kani_harness
+Complete - 0 successfully verified harnesses, 1 failures, 1 total.
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.36s
+
+[[TOOL_END: kani]]
+
+
+
+============================================================
+### INDIVIDUAL TOOL ANALYSIS REPORT ###
+============================================================
+
+[RAPX]:
+  - Double Free (confidence): 2
+  - Use-After-Free (confidence): 0
+[SAFEDROP]:
+  - Double Free (occurs lines): 1
+  - Use After Free (occurs lines): 0
+[CHARON_RUDRA]:
+  - No color tags found.
+[MIRI]:
+  - Undefined Behavior detections: 1
+[KANI]:
+  - Total Failed Checks: 2
+    * free argument must be NULL or valid pointer at /Users/anonynous/.kani/kani-0.65.0/library/kani/kani_lib.c:87
+    * double free at /Users/anonynous/.kani/kani-0.65.0/library/kani/kani_lib.c:87

@@ -1,0 +1,368 @@
+=== EXPERIMENT LOG: 2026-04-16 14:48:35.742113 ===
+
+[[TOOL_START: rapx]]
+STDOUT:
+warning: Use-after-free detected.
+  --> src/main.rs:34:1
+   |
+12 | fn main() {
+13 |     //let node = Node{leaf:Box::new(1)};
+14 |     //let raw_ptr: *mut Node = Box::into_raw(Box::new(node));
+15 |     let raw_ptr: *mut Node = Box::into_raw(Box::new(Node{leaf:Box::new(1)}));
+16 |     let r = Root{
+17 |         node: unsafe{Box::from_raw(raw_ptr)}, 
+18 |         leaf: Box::new(1)};
+19 |     let ptr0 = & r as *const Root;
+20 |     let ptr1 = & *r.node as *const Node;
+21 |     let ptr2 = & *r.node.leaf as *const i32;
+22 |     let ptr3 = & *r.leaf as *const i32;
+23 |
+24 |     //drop(r);
+25 |     //drop(r.node);
+26 |     drop(r.node.leaf);
+27 |
+28 |     unsafe{
+29 |         //println!("{:?}", &*ptr0);//accessing r
+30 |         println!("{:?}", &*ptr1);//accessing r.node
+31 |         //println!("{:?}", &*ptr2);//accessing r.node.leaf1
+32 |         //println!("{:?}", &*ptr3);//accessing r.leaf
+33 |     }
+34 | }
+   | - Use-after-free (confidence 50%): Location in file src/main.rs line 34.
+    | MIR detail: Value _18(_, src/main.rs:26) and _46(_, src/main.rs:34) are alias.
+    | MIR detail: _18(_, src/main.rs:26) is dropped at BB27(src/main.rs:26); _46(_, src/main.rs:34) is used at BB16(src/main.rs:34).
+   |
+warning: Use-after-free detected.
+  --> src/main.rs:30:19
+   |
+12 | fn main() {
+13 |     //let node = Node{leaf:Box::new(1)};
+14 |     //let raw_ptr: *mut Node = Box::into_raw(Box::new(node));
+15 |     let raw_ptr: *mut Node = Box::into_raw(Box::new(Node{leaf:Box::new(1)}));
+16 |     let r = Root{
+17 |         node: unsafe{Box::from_raw(raw_ptr)}, 
+18 |         leaf: Box::new(1)};
+19 |     let ptr0 = & r as *const Root;
+20 |     let ptr1 = & *r.node as *const Node;
+21 |     let ptr2 = & *r.node.leaf as *const i32;
+22 |     let ptr3 = & *r.leaf as *const i32;
+23 |
+24 |     //drop(r);
+25 |     //drop(r.node);
+26 |     drop(r.node.leaf);
+27 |
+28 |     unsafe{
+29 |         //println!("{:?}", &*ptr0);//accessing r
+30 |         println!("{:?}", &*ptr1);//accessing r.node
+   |                   ---- Use-after-free (confidence 99%): Location in file src/main.rs line 30.
+    | MIR detail: Value _18(_, src/main.rs:26) and _27(_, src/main.rs:30) are alias.
+    | MIR detail: _18(_, src/main.rs:26) is dropped at BB27(src/main.rs:26); _27(_, src/main.rs:30) is used at BB28(src/main.rs:30).
+31 |         //println!("{:?}", &*ptr2);//accessing r.node.leaf1
+32 |         //println!("{:?}", &*ptr3);//accessing r.leaf
+33 |     }
+34 | }
+   |
+warning: Use-after-free detected.
+  --> src/main.rs:34:1
+   |
+12 | fn main() {
+13 |     //let node = Node{leaf:Box::new(1)};
+14 |     //let raw_ptr: *mut Node = Box::into_raw(Box::new(node));
+15 |     let raw_ptr: *mut Node = Box::into_raw(Box::new(Node{leaf:Box::new(1)}));
+16 |     let r = Root{
+17 |         node: unsafe{Box::from_raw(raw_ptr)}, 
+18 |         leaf: Box::new(1)};
+19 |     let ptr0 = & r as *const Root;
+20 |     let ptr1 = & *r.node as *const Node;
+21 |     let ptr2 = & *r.node.leaf as *const i32;
+22 |     let ptr3 = & *r.leaf as *const i32;
+23 |
+24 |     //drop(r);
+25 |     //drop(r.node);
+26 |     drop(r.node.leaf);
+27 |
+28 |     unsafe{
+29 |         //println!("{:?}", &*ptr0);//accessing r
+30 |         println!("{:?}", &*ptr1);//accessing r.node
+31 |         //println!("{:?}", &*ptr2);//accessing r.node.leaf1
+32 |         //println!("{:?}", &*ptr3);//accessing r.leaf
+33 |     }
+34 | }
+   | - Use-after-free (confidence 50%): Location in file src/main.rs line 34.
+    | MIR detail: Value _18(_, src/main.rs:26) and _5(r, src/main.rs:16) are alias.
+    | MIR detail: _18(_, src/main.rs:26) is dropped at BB27(src/main.rs:26); _5(r, src/main.rs:16) is used at BB9(src/main.rs:34).
+   |
+warning: Use-after-free detected.
+  --> src/main.rs:34:1
+   |
+12 | fn main() {
+13 |     //let node = Node{leaf:Box::new(1)};
+14 |     //let raw_ptr: *mut Node = Box::into_raw(Box::new(node));
+15 |     let raw_ptr: *mut Node = Box::into_raw(Box::new(Node{leaf:Box::new(1)}));
+16 |     let r = Root{
+17 |         node: unsafe{Box::from_raw(raw_ptr)}, 
+18 |         leaf: Box::new(1)};
+19 |     let ptr0 = & r as *const Root;
+20 |     let ptr1 = & *r.node as *const Node;
+21 |     let ptr2 = & *r.node.leaf as *const i32;
+22 |     let ptr3 = & *r.leaf as *const i32;
+23 |
+24 |     //drop(r);
+25 |     //drop(r.node);
+26 |     drop(r.node.leaf);
+27 |
+28 |     unsafe{
+29 |         //println!("{:?}", &*ptr0);//accessing r
+30 |         println!("{:?}", &*ptr1);//accessing r.node
+31 |         //println!("{:?}", &*ptr2);//accessing r.node.leaf1
+32 |         //println!("{:?}", &*ptr3);//accessing r.leaf
+33 |     }
+34 | }
+   | - Use-after-free (confidence 50%): Location in file src/main.rs line 34.
+    | MIR detail: Value _18(_, src/main.rs:26) and _41(_, src/main.rs:34) are alias.
+    | MIR detail: _18(_, src/main.rs:26) is dropped at BB27(src/main.rs:26); _41(_, src/main.rs:34) is used at BB9(src/main.rs:34).
+   |
+
+STDERR:
+    Checking sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+14:48:36|RAP|INFO|: Start analysis with RAPx.
+warning: unused variable: `ptr0`
+  --> src/main.rs:19:9
+   |
+19 |     let ptr0 = & r as *const Root;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:21:9
+   |
+21 |     let ptr2 = & *r.node.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: unused variable: `ptr3`
+  --> src/main.rs:22:9
+   |
+22 |     let ptr3 = & *r.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr3`
+
+14:48:37|RAP|INFO|: ================================
+14:48:37|RAP|INFO|: Aliases found: {DefId(2:12255 ~ core[b783]::fmt::rt::{impl#0}::new_debug): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:29 ~ sf_test[7453]::{impl#1}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:27123 ~ core[b783]::ptr::non_null::{impl#3}::new_unchecked::precondition_check): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:25 ~ sf_test[7453]::{impl#0}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(3:137 ~ alloc[9043]::alloc::{impl#0}::alloc_impl): MopFnAliasPairs { arg_size: 3, alias_set: {} }, DefId(3:748 ~ alloc[9043]::boxed::{impl#8}::into_raw): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(3:671 ~ alloc[9043]::boxed::{impl#0}::new): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(2:2357 ~ core[b783]::mem::drop): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:12354 ~ core[b783]::fmt::{impl#4}::new): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [1], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:3 ~ sf_test[7453]::main): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(3:146 ~ alloc[9043]::alloc::exchange_malloc): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(3:746 ~ alloc[9043]::boxed::{impl#8}::from_raw): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }}
+14:48:37|RAP|WARN|: Find a use-after-free bug TyBug { drop_spot: LocalSpot { bb: Some(27), local: Some(18) }, trigger_info: LocalSpot { bb: Some(28), local: Some(27) }, prop_chain: [18, 218, 27, 27], span: src/main.rs:30:19: 30:23 (#9), confidence: 99 }; add to records
+14:48:37|RAP|WARN|: Find a use-after-free bug TyBug { drop_spot: LocalSpot { bb: Some(27), local: Some(18) }, trigger_info: LocalSpot { bb: Some(9), local: Some(5) }, prop_chain: [227, 193, 171, 149, 125], span: src/main.rs:34:1: 34:2 (#0), confidence: 50 }; add to records
+14:48:37|RAP|WARN|: Find a use-after-free bug TyBug { drop_spot: LocalSpot { bb: Some(27), local: Some(18) }, trigger_info: LocalSpot { bb: Some(9), local: Some(41) }, prop_chain: [290, 289, 288, 287, 286, 285, 41], span: src/main.rs:34:1: 34:2 (#0), confidence: 50 }; add to records
+14:48:37|RAP|WARN|: Find a use-after-free bug TyBug { drop_spot: LocalSpot { bb: Some(27), local: Some(18) }, trigger_info: LocalSpot { bb: Some(16), local: Some(46) }, prop_chain: [290, 289, 288, 287, 286, 285, 46], span: src/main.rs:34:1: 34:2 (#0), confidence: 50 }; add to records
+14:48:37|RAP|WARN|: Use-after-free detected in function "main"
+warning: `sf_test` (bin "sf_test") generated 3 warnings (run `cargo fix --bin "sf_test" -p sf_test` to apply 3 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.93s
+
+[[TOOL_END: rapx]]
+
+[[TOOL_START: safedrop]]
+STDOUT:
+
+STDERR:
+warning: unused variable: `ptr0`
+  --> src/main.rs:19:9
+   |
+19 |     let ptr0 = & r as *const Root;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:21:9
+   |
+21 |     let ptr2 = & *r.node.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: unused variable: `ptr3`
+  --> src/main.rs:22:9
+   |
+22 |     let ptr3 = & *r.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr3`
+
+warning: 3 warnings emitted
+
+
+[[TOOL_END: safedrop]]
+
+[[TOOL_START: charon_rudra]]
+STDOUT:
+2026-04-16 14:48:39.490991 |INFO | [rudra-progress] UnsafeDataflow analysis started
+2026-04-16 14:48:39.491124 |INFO | [rudra-progress] UnsafeDataflow analysis finished
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+warning: unused variable: `ptr0`
+  --> src/main.rs:19:9
+   |
+19 |     let ptr0 = & r as *const Root;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:21:9
+   |
+21 |     let ptr2 = & *r.node.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: unused variable: `ptr3`
+  --> src/main.rs:22:9
+   |
+22 |     let ptr3 = & *r.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr3`
+
+warning: `sf_test` (bin "sf_test") generated 3 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s
+
+[[TOOL_END: charon_rudra]]
+
+[[TOOL_START: miri]]
+STDOUT:
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running `/Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/bin/cargo-miri runner target/miri/aarch64-apple-darwin/debug/sf_test`
+warning: unused variable: `ptr0`
+  --> src/main.rs:19:9
+   |
+19 |     let ptr0 = & r as *const Root;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:21:9
+   |
+21 |     let ptr2 = & *r.node.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: unused variable: `ptr3`
+  --> src/main.rs:22:9
+   |
+22 |     let ptr3 = & *r.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr3`
+
+error: Undefined Behavior: constructing invalid value of type std::boxed::Box<i32>: encountered a dangling box (use-after-free)
+    --> /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2208:25
+     |
+2208 |         fmt::Debug::fmt(&**self, f)
+     |                         ^^^^^^^ Undefined Behavior occurred here
+     |
+     = help: this indicates a bug in the program: it performed an invalid operation, and caused Undefined Behavior
+     = help: see https://doc.rust-lang.org/nightly/reference/behavior-considered-undefined.html for further information
+     = note: stack backtrace:
+             0: <std::boxed::Box<i32> as std::fmt::Debug>::fmt
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2208:25: 2208:32
+             1: <&std::boxed::Box<i32> as std::fmt::Debug>::fmt
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:2872:62: 2872:82
+             2: std::fmt::DebugStruct::<'_, '_>::field::{closure#0}
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/fmt/builders.rs:133:35: 133:47
+             3: std::fmt::DebugStruct::<'_, '_>::field_with::<{closure@std::fmt::DebugStruct<'_, '_>::field::{closure#0}}>::{closure#0}
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/fmt/builders.rs:162:17: 162:36
+             4: std::result::Result::<(), std::fmt::Error>::and_then::<(), {closure@std::fmt::DebugStruct<'_, '_>::field_with<{closure@std::fmt::DebugStruct<'_, '_>::field::{closure#0}}>::{closure#0}}>
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/result.rs:1493:22: 1493:27
+             5: std::fmt::DebugStruct::<'_, '_>::field_with::<{closure@std::fmt::DebugStruct<'_, '_>::field::{closure#0}}>
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/fmt/builders.rs:145:23: 164:11
+             6: std::fmt::DebugStruct::<'_, '_>::field
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/fmt/builders.rs:133:9: 133:48
+             7: std::fmt::Formatter::<'_>::debug_struct_field1_finish
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:2464:9: 2464:37
+             8: <Node as std::fmt::Debug>::fmt
+                 at src/main.rs:7:10: 7:15
+             9: <&Node as std::fmt::Debug>::fmt
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:2872:62: 2872:82
+             10: core::fmt::rt::Argument::<'_>::fmt
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/fmt/rt.rs:152:76: 152:95
+             11: std::fmt::write
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:1685:17: 1687:80
+             12: std::io::default_write_fmt::<std::io::StdoutLock<'_>>
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/io/mod.rs:621:11: 621:40
+             13: <std::io::StdoutLock<'_> as std::io::Write>::write_fmt
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/io/mod.rs:1976:13: 1976:42
+             14: <&std::io::Stdout as std::io::Write>::write_fmt
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/io/stdio.rs:834:9: 834:36
+             15: <std::io::Stdout as std::io::Write>::write_fmt
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/io/stdio.rs:808:9: 808:33
+             16: std::io::stdio::print_to::<std::io::Stdout>
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/io/stdio.rs:1164:21: 1164:47
+             17: std::io::_print
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/io/stdio.rs:1275:5: 1275:37
+             18: main
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/macros.rs:146:9: 146:62
+
+note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace
+
+error: aborting due to 1 previous error; 3 warnings emitted
+
+
+[[TOOL_END: miri]]
+
+[[TOOL_START: kani]]
+STDOUT:
+Kani Rust Verifier 0.65.0 (cargo plugin)
+warning: unused variable: `ptr0`
+  --> src/main.rs:19:9
+   |
+19 |     let ptr0 = & r as *const Root;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:21:9
+   |
+21 |     let ptr2 = & *r.node.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: unused variable: `ptr3`
+  --> src/main.rs:22:9
+   |
+22 |     let ptr3 = & *r.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr3`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (2)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+Checking harness kani_harness...
+
+VERIFICATION RESULT:
+ ** 0 of 113 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.15064964s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.57s
+
+[[TOOL_END: kani]]
+
+
+
+============================================================
+### INDIVIDUAL TOOL ANALYSIS REPORT ###
+============================================================
+
+[RAPX]:
+  - Double Free (confidence): 0
+  - Use-After-Free (confidence): 4
+[SAFEDROP]:
+  - Double Free (occurs lines): 0
+  - Use After Free (occurs lines): 0
+[CHARON_RUDRA]:
+  - No color tags found.
+[MIRI]:
+  - Undefined Behavior detections: 1
+[KANI]:
+  - Total Failed Checks: 0

@@ -2,13 +2,15 @@
 
 The suite of test cases are in `tests` and each file contains several cases.
 
-### Analysis Tool
+### Analysis Tool (Lazy_update Version)
 
 The automated detection tool is implemented as a module of **RAPx** – a static analysis platform for Rust code.
 
 #### Source Code
 
 Core implementation: **`./tool/`**
+
+Eager-update version: **`./tool-demo/`**
 
 #### Installation
 
@@ -26,7 +28,7 @@ Core implementation: **`./tool/`**
 Run the analysis on any Rust project:
 
 ```shell
-cargo rapx -opt
+cargo rapx check -f
 ```
 
 This will report results of field-sesitive check.
@@ -133,4 +135,27 @@ warning: Use-after-free detected.
     | MIR detail: _7(_r2, src/main.rs:7) is dropped at BB4(src/main.rs:8); _17(_, src/main.rs:9) is used at BB13(src/main.rs:9).
 10 |     }
 11 | }
+```
+
+### Analysis Tool (Eager-Update Version)
+
+#### Installation
+
+For Eager-update version, get into **`./tool-demo/rapx/`** 
+
+run 
+```shell
+cargo build
+```
+
+#### Usage
+
+set environmental first:
+```shell
+export SYSROOT="$(rustc +nightly-2025-12-06 --print sysroot)"
+export DYLD_LIBRARY_PATH="$SYSROOT/lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
+```
+next:
+```shell
+$pathtothisversion/cargo-rapx rapx check -f
 ```

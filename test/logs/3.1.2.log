@@ -1,0 +1,250 @@
+=== EXPERIMENT LOG: 2026-04-16 14:41:20.723451 ===
+
+[[TOOL_START: rapx]]
+STDOUT:
+warning: Use-after-free detected.
+  --> src/main.rs:32:19
+   |
+14 | fn main() {
+15 |     //let node = Node{leaf:Box::new(1)};
+16 |     //let raw_ptr: *mut Node = Box::into_raw(Box::new(node));
+17 |     let raw_ptr: *mut Node = Box::into_raw(Box::new(Node{leaf:Box::new(1)}));
+18 |     let r = Root{
+19 |         node: unsafe{Box::from_raw(raw_ptr)}, 
+20 |         leaf: Box::new(1)};
+21 |     let ptr0 = & r as *const Root;
+22 |     let ptr1 = & *r.node as *const Node;
+23 |     let ptr2 = & *r.node.leaf as *const i32;
+24 |     let ptr3 = & *r.leaf as *const i32;
+25 |
+26 |     drop(r);
+27 |     //drop(r.node);
+28 |     //drop(r.node.leaf);
+29 |
+30 |     unsafe{
+31 |         //println!("{:?}", &*ptr0);//accessing r
+32 |         println!("{:?}", &*ptr1);//accessing r.node
+   |                   ---- Use-after-free (confidence 99%): Location in file src/main.rs line 32.
+    | MIR detail: Value _18(_, src/main.rs:26) and _27(_, src/main.rs:32) are alias.
+    | MIR detail: _18(_, src/main.rs:26) is dropped at BB20(src/main.rs:26); _27(_, src/main.rs:32) is used at BB21(src/main.rs:32).
+33 |         //println!("{:?}", &*ptr2);//accessing r.node.leaf1
+34 |         //println!("{:?}", &*ptr3);//accessing r.leaf
+35 |     }
+36 | }
+   |
+
+STDERR:
+    Checking sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+14:41:21|RAP|INFO|: Start analysis with RAPx.
+warning: unused variable: `ptr0`
+  --> src/main.rs:21:9
+   |
+21 |     let ptr0 = & r as *const Root;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:23:9
+   |
+23 |     let ptr2 = & *r.node.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: unused variable: `ptr3`
+  --> src/main.rs:24:9
+   |
+24 |     let ptr3 = & *r.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr3`
+
+14:41:21|RAP|INFO|: ================================
+14:41:21|RAP|INFO|: Aliases found: {DefId(2:12255 ~ core[b783]::fmt::rt::{impl#0}::new_debug): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:29 ~ sf_test[7453]::{impl#1}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:27123 ~ core[b783]::ptr::non_null::{impl#3}::new_unchecked::precondition_check): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:25 ~ sf_test[7453]::{impl#0}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(3:137 ~ alloc[9043]::alloc::{impl#0}::alloc_impl): MopFnAliasPairs { arg_size: 3, alias_set: {} }, DefId(3:748 ~ alloc[9043]::boxed::{impl#8}::into_raw): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(3:671 ~ alloc[9043]::boxed::{impl#0}::new): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(2:2357 ~ core[b783]::mem::drop): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:12354 ~ core[b783]::fmt::{impl#4}::new): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [1], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:3 ~ sf_test[7453]::main): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(3:146 ~ alloc[9043]::alloc::exchange_malloc): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(3:746 ~ alloc[9043]::boxed::{impl#8}::from_raw): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }}
+14:41:21|RAP|WARN|: Find a use-after-free bug TyBug { drop_spot: LocalSpot { bb: Some(20), local: Some(18) }, trigger_info: LocalSpot { bb: Some(21), local: Some(27) }, prop_chain: [182, 183, 27], span: src/main.rs:32:19: 32:23 (#9), confidence: 99 }; add to records
+14:41:21|RAP|WARN|: Use-after-free detected in function "main"
+warning: `sf_test` (bin "sf_test") generated 3 warnings (run `cargo fix --bin "sf_test" -p sf_test` to apply 3 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.57s
+
+[[TOOL_END: rapx]]
+
+[[TOOL_START: safedrop]]
+STDOUT:
+
+STDERR:
+warning: unused variable: `ptr0`
+  --> src/main.rs:21:9
+   |
+21 |     let ptr0 = & r as *const Root;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:23:9
+   |
+23 |     let ptr2 = & *r.node.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: unused variable: `ptr3`
+  --> src/main.rs:24:9
+   |
+24 |     let ptr3 = & *r.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr3`
+
+warning: 3 warnings emitted
+
+
+[[TOOL_END: safedrop]]
+
+[[TOOL_START: charon_rudra]]
+STDOUT:
+2026-04-16 14:41:23.328745 |INFO | [rudra-progress] UnsafeDataflow analysis started
+2026-04-16 14:41:23.328864 |INFO | [rudra-progress] UnsafeDataflow analysis finished
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+warning: unused variable: `ptr0`
+  --> src/main.rs:21:9
+   |
+21 |     let ptr0 = & r as *const Root;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:23:9
+   |
+23 |     let ptr2 = & *r.node.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: unused variable: `ptr3`
+  --> src/main.rs:24:9
+   |
+24 |     let ptr3 = & *r.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr3`
+
+warning: `sf_test` (bin "sf_test") generated 3 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.43s
+
+[[TOOL_END: charon_rudra]]
+
+[[TOOL_START: miri]]
+STDOUT:
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running `/Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/bin/cargo-miri runner target/miri/aarch64-apple-darwin/debug/sf_test`
+warning: unused variable: `ptr0`
+  --> src/main.rs:21:9
+   |
+21 |     let ptr0 = & r as *const Root;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:23:9
+   |
+23 |     let ptr2 = & *r.node.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: unused variable: `ptr3`
+  --> src/main.rs:24:9
+   |
+24 |     let ptr3 = & *r.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr3`
+
+error: Undefined Behavior: pointer not dereferenceable: alloc330 has been freed, so this pointer is dangling
+  --> src/main.rs:32:26
+   |
+32 |         println!("{:?}", &*ptr1);//accessing r.node
+   |                          ^^^^^^ Undefined Behavior occurred here
+   |
+   = help: this indicates a bug in the program: it performed an invalid operation, and caused Undefined Behavior
+   = help: see https://doc.rust-lang.org/nightly/reference/behavior-considered-undefined.html for further information
+help: alloc330 was allocated here:
+  --> src/main.rs:17:44
+   |
+17 |     let raw_ptr: *mut Node = Box::into_raw(Box::new(Node{leaf:Box::new(1)}));
+   |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: alloc330 was deallocated here:
+  --> src/main.rs:26:5
+   |
+26 |     drop(r);
+   |     ^^^^^^^
+
+note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace
+
+error: aborting due to 1 previous error; 3 warnings emitted
+
+
+[[TOOL_END: miri]]
+
+[[TOOL_START: kani]]
+STDOUT:
+Kani Rust Verifier 0.65.0 (cargo plugin)
+warning: unused variable: `ptr0`
+  --> src/main.rs:21:9
+   |
+21 |     let ptr0 = & r as *const Root;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:23:9
+   |
+23 |     let ptr2 = & *r.node.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: unused variable: `ptr3`
+  --> src/main.rs:24:9
+   |
+24 |     let ptr3 = & *r.leaf as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr3`
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (2)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+Checking harness kani_harness...
+
+VERIFICATION RESULT:
+ ** 1 of 113 failed (1 unreachable)
+Failed Checks: dereference failure: pointer invalid
+ File: "src/main.rs", line 32, in main
+
+VERIFICATION:- FAILED
+Verification Time: 0.16130553s
+
+Manual Harness Summary:
+Verification failed for - kani_harness
+Complete - 0 successfully verified harnesses, 1 failures, 1 total.
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.59s
+
+[[TOOL_END: kani]]
+
+
+
+============================================================
+### INDIVIDUAL TOOL ANALYSIS REPORT ###
+============================================================
+
+[RAPX]:
+  - Double Free (confidence): 0
+  - Use-After-Free (confidence): 1
+[SAFEDROP]:
+  - Double Free (occurs lines): 0
+  - Use After Free (occurs lines): 0
+[CHARON_RUDRA]:
+  - No color tags found.
+[MIRI]:
+  - Undefined Behavior detections: 1
+[KANI]:
+  - Total Failed Checks: 1
+    * dereference failure: pointer invalid at src/main.rs:32

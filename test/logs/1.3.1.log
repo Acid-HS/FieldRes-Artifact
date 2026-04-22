@@ -1,0 +1,158 @@
+=== EXPERIMENT LOG: 2026-04-15 21:57:00.544285 ===
+
+[[TOOL_START: rapx]]
+STDOUT:
+warning: Use-after-free detected.
+  --> src/main.rs:12:19
+   |
+ 4 | fn main() {
+ 5 |     let leaf = Box::new(1);
+ 6 |     let raw_ptr = Box::into_raw(leaf);
+ 7 |     unsafe{
+ 8 |         let r1 = Box::from_raw(raw_ptr);
+ 9 |         let r2:&Box<i32> = std::mem::transmute(&r1);
+10 |         drop(r1);
+11 |         
+12 |         println!("{:?}", &*r2);
+   |                   ---- Use-after-free (confidence 99%): Location in file src/main.rs line 12.
+    | MIR detail: Value _9(_, src/main.rs:10) and _18(_, src/main.rs:12) are alias.
+    | MIR detail: _9(_, src/main.rs:10) is dropped at BB3(src/main.rs:10); _18(_, src/main.rs:12) is used at BB4(src/main.rs:12).
+13 |     }
+14 | }
+   |
+
+STDERR:
+    Checking sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+21:57:00|RAP|INFO|: Start analysis with RAPx.
+21:57:01|RAP|INFO|: ================================
+21:57:01|RAP|INFO|: Aliases found: {DefId(2:12255 ~ core[b783]::fmt::rt::{impl#0}::new_debug): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(3:137 ~ alloc[9043]::alloc::{impl#0}::alloc_impl): MopFnAliasPairs { arg_size: 3, alias_set: {} }, DefId(2:27123 ~ core[b783]::ptr::non_null::{impl#3}::new_unchecked::precondition_check): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:671 ~ alloc[9043]::boxed::{impl#0}::new): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(2:12354 ~ core[b783]::fmt::{impl#4}::new): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [1], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(2:2357 ~ core[b783]::mem::drop): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:748 ~ alloc[9043]::boxed::{impl#8}::into_raw): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:3 ~ sf_test[7453]::main): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(3:146 ~ alloc[9043]::alloc::exchange_malloc): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(3:746 ~ alloc[9043]::boxed::{impl#8}::from_raw): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }}
+21:57:01|RAP|WARN|: Find a use-after-free bug TyBug { drop_spot: LocalSpot { bb: Some(3), local: Some(9) }, trigger_info: LocalSpot { bb: Some(4), local: Some(18) }, prop_chain: [18], span: src/main.rs:12:19: 12:23 (#7), confidence: 99 }; add to records
+21:57:01|RAP|WARN|: Use-after-free detected in function "main"
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s
+
+[[TOOL_END: rapx]]
+
+[[TOOL_START: safedrop]]
+STDOUT:
+
+STDERR:
+
+[[TOOL_END: safedrop]]
+
+[[TOOL_START: charon_rudra]]
+STDOUT:
+2026-04-15 21:57:02.939229 |INFO | [rudra-progress] UnsafeDataflow analysis started
+2026-04-15 21:57:02.939357 |INFO | [rudra-progress] UnsafeDataflow analysis finished
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.40s
+Info (UnsafeDataflow:/Transmute): Potential unsafe dataflow issue in `sf_test::main`
+-> src/main.rs:4:0-14:1
+fn main() {
+    let leaf = Box::new(1);
+    let raw_ptr = [0m[36mBox::into_raw(leaf)[0m;
+    unsafe{
+        let r1 = Box::from_raw(raw_ptr);
+        let r2:&Box<i32> = [0m[33mstd::mem::transmute(&r1)[0m;
+        [0m[36mdrop(r1)[0m;
+        
+        println!("[0m[36m{:?}[0m", &*r2);
+    }
+[0m
+
+[[TOOL_END: charon_rudra]]
+
+[[TOOL_START: miri]]
+STDOUT:
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running `/Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/bin/cargo-miri runner target/miri/aarch64-apple-darwin/debug/sf_test`
+error: Undefined Behavior: constructing invalid value of type std::boxed::Box<i32>: encountered a dangling box (use-after-free)
+    --> /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2208:25
+     |
+2208 |         fmt::Debug::fmt(&**self, f)
+     |                         ^^^^^^^ Undefined Behavior occurred here
+     |
+     = help: this indicates a bug in the program: it performed an invalid operation, and caused Undefined Behavior
+     = help: see https://doc.rust-lang.org/nightly/reference/behavior-considered-undefined.html for further information
+     = note: stack backtrace:
+             0: <std::boxed::Box<i32> as std::fmt::Debug>::fmt
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2208:25: 2208:32
+             1: <&std::boxed::Box<i32> as std::fmt::Debug>::fmt
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:2872:62: 2872:82
+             2: core::fmt::rt::Argument::<'_>::fmt
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/fmt/rt.rs:152:76: 152:95
+             3: std::fmt::write
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/fmt/mod.rs:1685:17: 1687:80
+             4: std::io::default_write_fmt::<std::io::StdoutLock<'_>>
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/io/mod.rs:621:11: 621:40
+             5: <std::io::StdoutLock<'_> as std::io::Write>::write_fmt
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/io/mod.rs:1976:13: 1976:42
+             6: <&std::io::Stdout as std::io::Write>::write_fmt
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/io/stdio.rs:834:9: 834:36
+             7: <std::io::Stdout as std::io::Write>::write_fmt
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/io/stdio.rs:808:9: 808:33
+             8: std::io::stdio::print_to::<std::io::Stdout>
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/io/stdio.rs:1164:21: 1164:47
+             9: std::io::_print
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/io/stdio.rs:1275:5: 1275:37
+             10: main
+                 at /Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/macros.rs:146:9: 146:62
+
+note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace
+
+error: aborting due to 1 previous error
+
+
+[[TOOL_END: miri]]
+
+[[TOOL_START: kani]]
+STDOUT:
+Kani Rust Verifier 0.65.0 (cargo plugin)
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (2)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+Checking harness kani_harness...
+
+VERIFICATION RESULT:
+ ** 0 of 65 failed (1 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.10466692s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.58s
+
+[[TOOL_END: kani]]
+
+
+
+============================================================
+### INDIVIDUAL TOOL ANALYSIS REPORT ###
+============================================================
+
+[RAPX]:
+  - Double Free (confidence): 0
+  - Use-After-Free (confidence): 1
+[SAFEDROP]:
+  - Double Free (occurs lines): 0
+  - Use After Free (occurs lines): 0
+[CHARON_RUDRA]:
+  - Colored Output Statistics:
+    * Cyan: 3 tags
+    * Yellow: 1 tags
+[MIRI]:
+  - Undefined Behavior detections: 1
+[KANI]:
+  - Total Failed Checks: 0

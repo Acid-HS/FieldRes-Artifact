@@ -1,0 +1,467 @@
+=== EXPERIMENT LOG: 2026-04-16 14:09:26.125860 ===
+
+[[TOOL_START: rapx]]
+STDOUT:
+warning: Double free detected.
+  --> src/main.rs:15:1
+   |
+15 | / fn main() {
+16 | |     let r1 = Node{
+17 | |         leaf1: Box::new(1), 
+18 | |         leaf2: Box::new(1)};
+19 | |     let r2 = Node{
+20 | |         leaf1: unsafe{std::mem::transmute(&r1.leaf1)}, 
+21 | |         leaf2: Box::new(1)};
+22 | |     let r3 = Node{
+23 | |         leaf1: unsafe{std::mem::transmute(&r2.leaf1)}, 
+24 | |         leaf2: Box::new(1)};
+25 | |     let ptr0 = & r3 as *const Node;
+26 | |     let ptr1 = & *r3.leaf1 as *const i32;
+27 | |     let ptr2 = & *r3.leaf2 as *const i32;
+28 | |
+29 | |     //drop(r1);
+30 | |     drop(r1.leaf1);
+31 | |     //drop(r1.leaf2);
+32 | |
+33 | |     unsafe{
+34 | |         //println!("{:?}", &*ptr0);//accessing r3
+35 | |         //println!("{:?}", &*ptr1);//accessing r3.leaf1
+36 | |         //println!("{:?}", &*ptr2);//accessing r3.leaf2
+37 | |     }
+38 | | }
+   | |_- Double free (confidence 50%): Location in file src/main.rs line 15.
+    | MIR detail: Value _19(_, src/main.rs:30) and _8(r3, src/main.rs:22) are alias.
+    | MIR detail: _19(_, src/main.rs:30) is dropped at BB21(src/main.rs:30); _8(r3, src/main.rs:22) is dropped at BB5(src/main.rs:38).
+   |
+warning: Double free detected.
+  --> src/main.rs:15:1
+   |
+15 | / fn main() {
+16 | |     let r1 = Node{
+17 | |         leaf1: Box::new(1), 
+18 | |         leaf2: Box::new(1)};
+19 | |     let r2 = Node{
+20 | |         leaf1: unsafe{std::mem::transmute(&r1.leaf1)}, 
+21 | |         leaf2: Box::new(1)};
+22 | |     let r3 = Node{
+23 | |         leaf1: unsafe{std::mem::transmute(&r2.leaf1)}, 
+24 | |         leaf2: Box::new(1)};
+25 | |     let ptr0 = & r3 as *const Node;
+26 | |     let ptr1 = & *r3.leaf1 as *const i32;
+27 | |     let ptr2 = & *r3.leaf2 as *const i32;
+28 | |
+29 | |     //drop(r1);
+30 | |     drop(r1.leaf1);
+31 | |     //drop(r1.leaf2);
+32 | |
+33 | |     unsafe{
+34 | |         //println!("{:?}", &*ptr0);//accessing r3
+35 | |         //println!("{:?}", &*ptr1);//accessing r3.leaf1
+36 | |         //println!("{:?}", &*ptr2);//accessing r3.leaf2
+37 | |     }
+38 | | }
+   | |_- Double free (confidence 50%): Location in file src/main.rs line 15.
+    | MIR detail: Value _19(_, src/main.rs:30) and _4(r2, src/main.rs:19) are alias.
+    | MIR detail: _19(_, src/main.rs:30) is dropped at BB21(src/main.rs:30); _4(r2, src/main.rs:19) is dropped at BB6(src/main.rs:38).
+   |
+warning: Double free detected during unwinding.
+  --> src/main.rs:15:1
+   |
+15 | / fn main() {
+16 | |     let r1 = Node{
+17 | |         leaf1: Box::new(1), 
+18 | |         leaf2: Box::new(1)};
+19 | |     let r2 = Node{
+20 | |         leaf1: unsafe{std::mem::transmute(&r1.leaf1)}, 
+21 | |         leaf2: Box::new(1)};
+22 | |     let r3 = Node{
+23 | |         leaf1: unsafe{std::mem::transmute(&r2.leaf1)}, 
+24 | |         leaf2: Box::new(1)};
+25 | |     let ptr0 = & r3 as *const Node;
+26 | |     let ptr1 = & *r3.leaf1 as *const i32;
+27 | |     let ptr2 = & *r3.leaf2 as *const i32;
+28 | |
+29 | |     //drop(r1);
+30 | |     drop(r1.leaf1);
+31 | |     //drop(r1.leaf2);
+32 | |
+33 | |     unsafe{
+34 | |         //println!("{:?}", &*ptr0);//accessing r3
+35 | |         //println!("{:?}", &*ptr1);//accessing r3.leaf1
+36 | |         //println!("{:?}", &*ptr2);//accessing r3.leaf2
+37 | |     }
+38 | | }
+   | |_- Double free (confidence 50%): Location in file src/main.rs line 15.
+    | MIR detail: Value _19(_, src/main.rs:30) and _8(r3, src/main.rs:22) are alias.
+    | MIR detail: _19(_, src/main.rs:30) is dropped at BB21(src/main.rs:30); _8(r3, src/main.rs:22) is dropped at BB8(src/main.rs:38).
+   |
+warning: Double free detected during unwinding.
+  --> src/main.rs:15:1
+   |
+15 | / fn main() {
+16 | |     let r1 = Node{
+17 | |         leaf1: Box::new(1), 
+18 | |         leaf2: Box::new(1)};
+19 | |     let r2 = Node{
+20 | |         leaf1: unsafe{std::mem::transmute(&r1.leaf1)}, 
+21 | |         leaf2: Box::new(1)};
+22 | |     let r3 = Node{
+23 | |         leaf1: unsafe{std::mem::transmute(&r2.leaf1)}, 
+24 | |         leaf2: Box::new(1)};
+25 | |     let ptr0 = & r3 as *const Node;
+26 | |     let ptr1 = & *r3.leaf1 as *const i32;
+27 | |     let ptr2 = & *r3.leaf2 as *const i32;
+28 | |
+29 | |     //drop(r1);
+30 | |     drop(r1.leaf1);
+31 | |     //drop(r1.leaf2);
+32 | |
+33 | |     unsafe{
+34 | |         //println!("{:?}", &*ptr0);//accessing r3
+35 | |         //println!("{:?}", &*ptr1);//accessing r3.leaf1
+36 | |         //println!("{:?}", &*ptr2);//accessing r3.leaf2
+37 | |     }
+38 | | }
+   | |_- Double free (confidence 50%): Location in file src/main.rs line 15.
+    | MIR detail: Value _9(_, src/main.rs:23) and _4(r2, src/main.rs:19) are alias.
+    | MIR detail: _9(_, src/main.rs:23) is dropped at BB9(src/main.rs:24); _4(r2, src/main.rs:19) is dropped at BB10(src/main.rs:38).
+   |
+warning: Double free detected during unwinding.
+  --> src/main.rs:15:1
+   |
+15 | / fn main() {
+16 | |     let r1 = Node{
+17 | |         leaf1: Box::new(1), 
+18 | |         leaf2: Box::new(1)};
+19 | |     let r2 = Node{
+20 | |         leaf1: unsafe{std::mem::transmute(&r1.leaf1)}, 
+21 | |         leaf2: Box::new(1)};
+22 | |     let r3 = Node{
+23 | |         leaf1: unsafe{std::mem::transmute(&r2.leaf1)}, 
+24 | |         leaf2: Box::new(1)};
+25 | |     let ptr0 = & r3 as *const Node;
+26 | |     let ptr1 = & *r3.leaf1 as *const i32;
+27 | |     let ptr2 = & *r3.leaf2 as *const i32;
+28 | |
+29 | |     //drop(r1);
+30 | |     drop(r1.leaf1);
+31 | |     //drop(r1.leaf2);
+32 | |
+33 | |     unsafe{
+34 | |         //println!("{:?}", &*ptr0);//accessing r3
+35 | |         //println!("{:?}", &*ptr1);//accessing r3.leaf1
+36 | |         //println!("{:?}", &*ptr2);//accessing r3.leaf2
+37 | |     }
+38 | | }
+   | |_- Double free (confidence 99%): Location in file src/main.rs line 15.
+    | MIR detail: Value _5(_, src/main.rs:20) and _1(r1, src/main.rs:16) are alias.
+    | MIR detail: _5(_, src/main.rs:20) is dropped at BB11(src/main.rs:21); _1(r1, src/main.rs:16) is dropped at BB16(src/main.rs:38).
+   |
+
+STDERR:
+    Checking sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+14:09:26|RAP|INFO|: Start analysis with RAPx.
+warning: unnecessary `unsafe` block
+  --> src/main.rs:33:5
+   |
+33 |     unsafe{
+   |     ^^^^^^ unnecessary `unsafe` block
+   |
+   = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ptr0`
+  --> src/main.rs:25:9
+   |
+25 |     let ptr0 = & r3 as *const Node;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ptr1`
+  --> src/main.rs:26:9
+   |
+26 |     let ptr1 = & *r3.leaf1 as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr1`
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:27:9
+   |
+27 |     let ptr2 = & *r3.leaf2 as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: struct `Node1` is never constructed
+  --> src/main.rs:10:8
+   |
+10 | struct Node1<'a>{
+   |        ^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+14:09:26|RAP|INFO|: ================================
+14:09:26|RAP|INFO|: Aliases found: {DefId(0:7 ~ sf_test[7453]::main): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(3:137 ~ alloc[9043]::alloc::{impl#0}::alloc_impl): MopFnAliasPairs { arg_size: 3, alias_set: {} }, DefId(0:29 ~ sf_test[7453]::{impl#0}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:27123 ~ core[b783]::ptr::non_null::{impl#3}::new_unchecked::precondition_check): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:146 ~ alloc[9043]::alloc::exchange_malloc): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(3:671 ~ alloc[9043]::boxed::{impl#0}::new): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(2:2357 ~ core[b783]::mem::drop): MopFnAliasPairs { arg_size: 1, alias_set: {} }}
+14:09:26|RAP|INFO|: Find a double free bug 1 during unwinding; add to records.
+14:09:26|RAP|INFO|: Find a double free bug 4 during unwinding; add to records.
+14:09:26|RAP|INFO|: Find a double free bug 8 during unwinding; add to records.
+14:09:26|RAP|INFO|: Find a double free bug 8; add to records.
+14:09:26|RAP|INFO|: Find a double free bug 4; add to records.
+14:09:26|RAP|WARN|: Double free detected in function "main"
+14:09:26|RAP|WARN|: Double free detected in function "main"
+warning: `sf_test` (bin "sf_test") generated 5 warnings (run `cargo fix --bin "sf_test" -p sf_test` to apply 3 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.40s
+
+[[TOOL_END: rapx]]
+
+[[TOOL_START: safedrop]]
+STDOUT:
+
+STDERR:
+warning: unused variable: `ptr0`
+  --> src/main.rs:25:9
+   |
+25 |     let ptr0 = & r3 as *const Node;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `ptr1`
+  --> src/main.rs:26:9
+   |
+26 |     let ptr1 = & *r3.leaf1 as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr1`
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:27:9
+   |
+27 |     let ptr2 = & *r3.leaf2 as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: unnecessary `unsafe` block
+  --> src/main.rs:33:5
+   |
+33 |     unsafe{
+   |     ^^^^^^ unnecessary `unsafe` block
+   |
+   = note: `#[warn(unused_unsafe)]` on by default
+
+warning: struct `Node1` is never constructed
+  --> src/main.rs:10:8
+   |
+10 | struct Node1<'a>{
+   |        ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: 5 warnings emitted
+
+
+[[TOOL_END: safedrop]]
+
+[[TOOL_START: charon_rudra]]
+STDOUT:
+2026-04-16 14:09:28.580164 |INFO | [rudra-progress] UnsafeDataflow analysis started
+2026-04-16 14:09:28.580289 |INFO | [rudra-progress] UnsafeDataflow analysis finished
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+warning: unused variable: `ptr0`
+  --> src/main.rs:25:9
+   |
+25 |     let ptr0 = & r3 as *const Node;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `ptr1`
+  --> src/main.rs:26:9
+   |
+26 |     let ptr1 = & *r3.leaf1 as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr1`
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:27:9
+   |
+27 |     let ptr2 = & *r3.leaf2 as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: `sf_test` (bin "sf_test") generated 3 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s
+Info (UnsafeDataflow:/Transmute): Potential unsafe dataflow issue in `sf_test::main`
+-> src/main.rs:15:0-38:1
+fn main() {
+    let r1 = Node{
+        leaf1: Box::new(1), 
+        leaf2: Box::new(1)};
+    let r2 = Node{
+        leaf1: unsafe{[0m[33mstd::mem::transmute(&r1.leaf1)[0m}, 
+        leaf2: Box::new(1)};
+    let r3 = Node{
+        leaf1: unsafe{[0m[33mstd::mem::transmute(&r2.leaf1)[0m}, 
+        leaf2: Box::new(1)};
+    let ptr0 = & r3 as *const Node;
+    let ptr1 = & *r3.leaf1 as *const i32;
+    let ptr2 = & *r3.leaf2 as *const i32;
+
+    //drop(r1);
+    [0m[36mdrop(r1.leaf1)[0m;
+    //drop(r1.leaf2);
+
+    unsafe{
+        //println!("{:?}", &*ptr0);//accessing r3
+        //println!("{:?}", &*ptr1);//accessing r3.leaf1
+        //println!("{:?}", &*ptr2);//accessing r3.leaf2
+    }
+[0m
+
+[[TOOL_END: charon_rudra]]
+
+[[TOOL_START: miri]]
+STDOUT:
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running `/Users/anonynous/.rustup/toolchains/nightly-aarch64-apple-darwin/bin/cargo-miri runner target/miri/aarch64-apple-darwin/debug/sf_test`
+warning: unnecessary `unsafe` block
+  --> src/main.rs:33:5
+   |
+33 |     unsafe{
+   |     ^^^^^^ unnecessary `unsafe` block
+   |
+   = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ptr0`
+  --> src/main.rs:25:9
+   |
+25 |     let ptr0 = & r3 as *const Node;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ptr1`
+  --> src/main.rs:26:9
+   |
+26 |     let ptr1 = & *r3.leaf1 as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr1`
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:27:9
+   |
+27 |     let ptr2 = & *r3.leaf2 as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: struct `Node1` is never constructed
+  --> src/main.rs:10:8
+   |
+10 | struct Node1<'a>{
+   |        ^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+error: Undefined Behavior: trying to retag from <662> for Unique permission at alloc347[0x0], but that tag only grants SharedReadOnly permission for this location
+  --> src/main.rs:20:23
+   |
+20 |         leaf1: unsafe{std::mem::transmute(&r1.leaf1)}, 
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this error occurs as part of retag at alloc347[0x0..0x4]
+   |
+   = help: this indicates a potential bug in the program: it performed an invalid operation, but the Stacked Borrows rules it violated are still experimental
+   = help: see https://github.com/rust-lang/unsafe-code-guidelines/blob/master/wip/stacked-borrows.md for further information
+help: <662> was created by a SharedReadOnly retag at offsets [0x0..0x8]
+  --> src/main.rs:20:43
+   |
+20 |         leaf1: unsafe{std::mem::transmute(&r1.leaf1)}, 
+   |                                           ^^^^^^^^^
+
+note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace
+
+error: aborting due to 1 previous error; 5 warnings emitted
+
+
+[[TOOL_END: miri]]
+
+[[TOOL_START: kani]]
+STDOUT:
+Kani Rust Verifier 0.65.0 (cargo plugin)
+warning: unused variable: `ptr0`
+  --> src/main.rs:25:9
+   |
+25 |     let ptr0 = & r3 as *const Node;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr0`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `ptr1`
+  --> src/main.rs:26:9
+   |
+26 |     let ptr1 = & *r3.leaf1 as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr1`
+
+warning: unused variable: `ptr2`
+  --> src/main.rs:27:9
+   |
+27 |     let ptr2 = & *r3.leaf2 as *const i32;
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_ptr2`
+
+warning: unnecessary `unsafe` block
+  --> src/main.rs:33:5
+   |
+33 |     unsafe{
+   |     ^^^^^^ unnecessary `unsafe` block
+   |
+   = note: `#[warn(unused_unsafe)]` on by default
+
+warning: struct `Node1` is never constructed
+  --> src/main.rs:10:8
+   |
+10 | struct Node1<'a>{
+   |        ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (2)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+Checking harness kani_harness...
+
+VERIFICATION RESULT:
+ ** 1 of 64 failed (1 unreachable)
+Failed Checks: rust_dealloc must be called on an object whose allocated size matches its layout
+ File: "/Users/anonynous/.kani/kani-0.65.0/library/kani/kani_lib.c", line 85, in __rust_dealloc
+
+VERIFICATION:- FAILED
+Verification Time: 0.06977804s
+
+Manual Harness Summary:
+Verification failed for - kani_harness
+Complete - 0 successfully verified harnesses, 1 failures, 1 total.
+
+STDERR:
+   Compiling sf_test v0.1.0 (/Users/anonynous/projects/sf_test)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.38s
+
+[[TOOL_END: kani]]
+
+
+
+============================================================
+### INDIVIDUAL TOOL ANALYSIS REPORT ###
+============================================================
+
+[RAPX]:
+  - Double Free (confidence): 5
+  - Use-After-Free (confidence): 0
+[SAFEDROP]:
+  - Double Free (occurs lines): 0
+  - Use After Free (occurs lines): 0
+[CHARON_RUDRA]:
+  - Colored Output Statistics:
+    * Yellow: 2 tags
+    * Cyan: 1 tags
+[MIRI]:
+  - Undefined Behavior detections: 0
+[KANI]:
+  - Total Failed Checks: 1
+    * rust_dealloc must be called on an object whose allocated size matches its layout at /Users/anonynous/.kani/kani-0.65.0/library/kani/kani_lib.c:85
