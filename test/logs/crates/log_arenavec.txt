@@ -1,0 +1,189 @@
+   Compiling libc v0.2.186
+    Checking arenavec v0.1.1 (/home/anonymous/arenavec)
+13:12:16|RAP|INFO|: Start analysis with RAPx.
+error: type does not implement `std::fmt::Debug`; consider adding `#[derive(Debug)]` or a manual implementation
+  |
+note: the lint level is defined here
+ --> src/lib.rs:7:9
+  |
+7 | #![deny(missing_debug_implementations, warnings, rust_2018_idioms)]
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: type does not implement `std::fmt::Debug`; consider adding `#[derive(Debug)]` or a manual implementation
+
+13:12:17|RAP|INFO|: ================================
+13:12:17|RAP|INFO|: Aliases found: {DefId(0:302 ~ arenavec[de77]::region::{impl#9}::clone): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:14288 ~ core[3c22]::slice::raw::from_raw_parts_mut): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:138 ~ arenavec[de77]::common::{impl#19}::partial_cmp): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:226 ~ arenavec[de77]::region::{impl#5}::drop): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:100 ~ arenavec[de77]::common::{impl#12}::push): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [0], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }, MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [0], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(0:188 ~ arenavec[de77]::rc::{impl#3}::allocate_or_extend): MopFnAliasPairs { arg_size: 4, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(2:2583 ~ core[3c22]::ptr::non_null::{impl#2}::dangling): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(3:137 ~ alloc[9d17]::alloc::{impl#0}::alloc_impl): MopFnAliasPairs { arg_size: 3, alias_set: {} }, DefId(2:2595 ~ core[3c22]::ptr::non_null::{impl#3}::new): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:74 ~ arenavec[de77]::common::{impl#8}::into_iter): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:99 ~ arenavec[de77]::common::{impl#12}::swap_remove): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:36852 ~ core[3c22]::ptr::copy_nonoverlapping::precondition_check): MopFnAliasPairs { arg_size: 5, alias_set: {} }, DefId(0:262 ~ arenavec[de77]::rc::Arena::{constructor#0}): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(2:2594 ~ core[3c22]::ptr::non_null::{impl#3}::new_unchecked): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(2:3047 ~ core[3c22]::ptr::write): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(3:5761 ~ alloc[9d17]::rc::{impl#9}::new): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(0:98 ~ arenavec[de77]::common::{impl#12}::truncate): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:186 ~ arenavec[de77]::rc::{impl#3}::allocate): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:123 ~ arenavec[de77]::common::{impl#15}::deref): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:211 ~ arenavec[de77]::region::{impl#2}::weak): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(2:2606 ~ core[3c22]::ptr::non_null::{impl#3}::as_ptr): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:299 ~ arenavec[de77]::region::{impl#8}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:85 ~ arenavec[de77]::common::{impl#10}::drop): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:2996 ~ core[3c22]::ptr::drop_in_place): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:110 ~ arenavec[de77]::common::{impl#12}::extend_from_slice): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:47 ~ arenavec[de77]::common::{impl#2}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:14285 ~ core[3c22]::slice::raw::from_raw_parts): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:286 ~ arenavec[de77]::region::{impl#6}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:160 ~ arenavec[de77]::common::allocate_or_extend_inner): MopFnAliasPairs { arg_size: 6, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 4, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 4, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 2, lhs_fields: [], right_local: 4, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:97 ~ arenavec[de77]::common::{impl#12}::reserve): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:36863 ~ core[3c22]::ptr::replace::precondition_check): MopFnAliasPairs { arg_size: 3, alias_set: {} }, DefId(2:51009 ~ core[3c22]::slice::raw::from_raw_parts_mut::precondition_check): MopFnAliasPairs { arg_size: 4, alias_set: {} }, DefId(2:5739 ~ core[3c22]::cell::{impl#9}::set): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:109 ~ arenavec[de77]::common::{impl#12}::resize): MopFnAliasPairs { arg_size: 3, alias_set: {MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [], right_local: 3, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(0:260 ~ arenavec[de77]::common::{impl#23}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:134 ~ arenavec[de77]::common::{impl#18}::eq): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(3:146 ~ alloc[9d17]::alloc::exchange_malloc): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:222 ~ arenavec[de77]::region::{impl#4}::allocate_or_extend): MopFnAliasPairs { arg_size: 4, alias_set: {} }, DefId(0:96 ~ arenavec[de77]::common::{impl#12}::capacity): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:51008 ~ core[3c22]::slice::raw::from_raw_parts::precondition_check): MopFnAliasPairs { arg_size: 4, alias_set: {} }, DefId(0:184 ~ arenavec[de77]::rc::{impl#2}::drop): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:5847 ~ alloc[9d17]::rc::{impl#18}::strong_count): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:133 ~ alloc[9d17]::alloc::dealloc): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:272 ~ arenavec[de77]::rc::{impl#6}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:3233 ~ core[3c22]::cmp::PartialEq::ne): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:14396 ~ core[3c22]::slice::{impl#0}::len): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:95 ~ arenavec[de77]::common::{impl#12}::with_capacity): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(0:158 ~ arenavec[de77]::common::allocate_inner): MopFnAliasPairs { arg_size: 4, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(3:132 ~ alloc[9d17]::alloc::alloc): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:208 ~ arenavec[de77]::region::{impl#1}::drop): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:145 ~ arenavec[de77]::common::{impl#20}::into_iter): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:107 ~ arenavec[de77]::common::{impl#12}::resize_with): MopFnAliasPairs { arg_size: 3, alias_set: {MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [], right_local: 3, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(2:36810 ~ core[3c22]::ptr::non_null::{impl#3}::new_unchecked::precondition_check): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:3043 ~ core[3c22]::ptr::read): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:220 ~ arenavec[de77]::region::{impl#4}::allocate): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:157 ~ arenavec[de77]::common::destroy_mapping_alloc): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:94 ~ arenavec[de77]::common::{impl#12}::new): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(2:12331 ~ core[3c22]::fmt::{impl#4}::new): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [1], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:182 ~ arenavec[de77]::rc::{impl#1}::deref): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(0:270 ~ arenavec[de77]::rc::{impl#5}::clone): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:56 ~ arenavec[de77]::common::{impl#4}::deref_mut): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(2:12230 ~ core[3c22]::fmt::rt::{impl#0}::new_display): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:81 ~ arenavec[de77]::common::{impl#9}::into_iter): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:106 ~ arenavec[de77]::common::{impl#12}::split_off): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:43 ~ arenavec[de77]::common::{impl#1}::clone): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:156 ~ arenavec[de77]::common::destroy_mapping): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:118 ~ arenavec[de77]::common::{impl#14}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:206 ~ arenavec[de77]::region::{impl#0}::generation_token): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:294 ~ arenavec[de77]::region::ArenaHandle::{constructor#0}): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(3:671 ~ alloc[9d17]::boxed::{impl#0}::new): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(2:2928 ~ core[3c22]::ptr::mut_ptr::{impl#0}::add): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:105 ~ arenavec[de77]::common::{impl#12}::is_empty): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:5747 ~ core[3c22]::cell::{impl#10}::get): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:67 ~ arenavec[de77]::common::{impl#7}::partial_cmp): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:3041 ~ core[3c22]::ptr::replace): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(2:13512 ~ core[3c22]::slice::iter::{impl#6}::new): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:155 ~ arenavec[de77]::common::create_mapping_alloc): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:205 ~ arenavec[de77]::region::{impl#0}::init_capacity): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: false, rhs_need_drop: false }} }, DefId(2:2990 ~ core[3c22]::ptr::copy_nonoverlapping): MopFnAliasPairs { arg_size: 3, alias_set: {} }, DefId(0:104 ~ arenavec[de77]::common::{impl#12}::len): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:154 ~ arenavec[de77]::common::create_mapping): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:179 ~ arenavec[de77]::rc::{impl#0}::clear): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:13536 ~ core[3c22]::slice::iter::{impl#12}::new): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:292 ~ arenavec[de77]::region::{impl#7}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:103 ~ arenavec[de77]::common::{impl#12}::clear): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:216 ~ arenavec[de77]::region::{impl#3}::allocate_or_extend): MopFnAliasPairs { arg_size: 4, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [0], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(2:14454 ~ core[3c22]::slice::{impl#0}::iter_mut): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:153 ~ arenavec[de77]::common::get_page_size): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:90 ~ arenavec[de77]::common::{impl#11}::iter_mut): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:178 ~ arenavec[de77]::rc::{impl#0}::inner): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:36881 ~ core[3c22]::ub_checks::maybe_is_nonoverlapping::runtime): MopFnAliasPairs { arg_size: 4, alias_set: {} }, DefId(2:16266 ~ core[3c22]::alloc::layout::{impl#0}::align): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:52 ~ arenavec[de77]::common::{impl#3}::deref): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:266 ~ arenavec[de77]::rc::{impl#4}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:253 ~ arenavec[de77]::common::{impl#22}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:39 ~ arenavec[de77]::common::{impl#0}::new_empty): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [2], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(0:102 ~ arenavec[de77]::common::{impl#12}::append): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:127 ~ arenavec[de77]::common::{impl#16}::deref_mut): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:278 ~ arenavec[de77]::rc::{impl#7}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:14453 ~ core[3c22]::slice::{impl#0}::iter): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:152 ~ arenavec[de77]::common::{impl#21}::into_iter): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:89 ~ arenavec[de77]::common::{impl#11}::iter): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:3000 ~ core[3c22]::ptr::null_mut): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:177 ~ arenavec[de77]::rc::{impl#0}::init_capacity): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: false, rhs_need_drop: false }} }, DefId(0:114 ~ arenavec[de77]::common::{impl#13}::clone): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(2:16265 ~ core[3c22]::alloc::layout::{impl#0}::size): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:10526 ~ core[3c22]::option::{impl#0}::ok_or): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(2:10916 ~ core[3c22]::panicking::assert_failed): MopFnAliasPairs { arg_size: 4, alias_set: {} }, DefId(2:2836 ~ core[3c22]::ptr::const_ptr::{impl#0}::is_aligned_to): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:101 ~ arenavec[de77]::common::{impl#12}::pop): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:38 ~ arenavec[de77]::common::{impl#0}::new): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [2], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(0:63 ~ arenavec[de77]::common::{impl#6}::eq): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:214 ~ arenavec[de77]::region::{impl#3}::allocate): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }}
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|WARN|: Dangling pointer detected in function "truncate"
+warning: Dangling pointer detected.
+   --> src/common.rs:290:1
+    |
+290 | / pub fn truncate(&mut self, len: usize) {
+291 | |         let old_len = self.slice.len;
+292 | |
+293 | |         if len < old_len {
+294 | |             unsafe {
+295 | |                 ptr::drop_in_place(&mut self.slice[len..old_len]);
+296 | |             }
+297 | |
+298 | |             self.slice.len = len;
+299 | |         }
+300 | |     }
+    | |_____- Dangling pointer (confidence 50%): Location in file src/common.rs line 290.
+    | MIR detail: Value _9(_, src/common.rs:295) and _1(self, src/common.rs:290) are alias.
+    | MIR detail: _9(_, src/common.rs:295) is dropped at BB3(src/common.rs:295); _1(self, src/common.rs:290) became dangling.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|WARN|: Dangling pointer detected in function "clear"
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+    |
+warning: Dangling pointer detected.
+   --> src/common.rs:376:1
+    |
+376 | / pub fn clear(&mut self) {
+377 | |         unsafe {
+378 | |             ptr::drop_in_place(&mut self.slice[..]);
+379 | |         }
+380 | |
+381 | |         self.slice.len = 0;
+382 | |     }
+    | |_____- Dangling pointer (confidence 50%): Location in file src/common.rs line 376.
+    | MIR detail: Value _4(_, src/common.rs:378) and _1(self, src/common.rs:376) are alias.
+    | MIR detail: _4(_, src/common.rs:378) is dropped at BB2(src/common.rs:378); _1(self, src/common.rs:376) became dangling.
+    |
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1; add to record.
+13:12:17|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+error: could not compile `arenavec` (lib) due to 2 previous errors
+[31m13:12:17|RAP|[31mERROR[0m[31m|: Finished with non-zero exit code.[0m

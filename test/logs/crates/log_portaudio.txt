@@ -1,0 +1,338 @@
+warning: no edition set: defaulting to the 2015 edition while the latest is 2024
+   Compiling portaudio-sys v0.1.1 (/home/anonymous/portaudio-rs/portaudio-sys)
+    Checking bitflags v0.3.3
+warning: `extern` declarations without an explicit ABI are deprecated
+  --> portaudio-sys/lib.rs:14:1
+   |
+14 | extern {}
+   | ^^^^^^ help: explicitly specify the "C" ABI: `extern "C"`
+   |
+   = note: `#[warn(missing_abi)]` on by default
+
+warning: `portaudio-sys` (lib) generated 1 warning (run `cargo fix --lib -p portaudio-sys` to apply 1 suggestion)
+    Checking portaudio-rs v0.3.1 (/home/anonymous/portaudio-rs)
+12:04:09|RAP|INFO|: Start analysis with RAPx.
+warning: use of deprecated macro `try`: use the `?` operator instead
+  --> src/stream.rs:72:1
+   |
+72 | / bitflags!(
+73 | |     #[doc="Flags indicating the status of the callback"]
+74 | |     flags StreamCallbackFlags: u64 {
+75 | |         #[doc="Indicates that the callback has inserted one or more ze...
+...  |
+90 | | );
+   | |_^
+   |
+   = note: `#[warn(deprecated)]` on by default
+   = note: this warning originates in the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated macro `try`: use the `?` operator instead
+  --> src/stream.rs:72:1
+   |
+72 | / bitflags!(
+73 | |     #[doc="Flags indicating the status of the callback"]
+74 | |     flags StreamCallbackFlags: u64 {
+75 | |         #[doc="Indicates that the callback has inserted one or more ze...
+...  |
+90 | | );
+   | |_^
+   |
+   = note: this warning originates in the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: use of deprecated macro `try`: use the `?` operator instead
+   --> src/stream.rs:92:1
+    |
+ 92 | / bitflags!(
+ 93 | |     #[doc="Flags used to control the behavior of a stream"]
+ 94 | |     flags StreamFlags: u64 {
+ 95 | |         #[doc="Disable clipping of out of range samples"]
+...   |
+110 | | );
+    | |_^
+    |
+    = note: this warning originates in the macro `bitflags` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: trait objects without an explicit `dyn` are deprecated
+  --> src/stream.rs:32:37
+   |
+32 | ... = FnMut(&[I], &mut [O], StreamTimeInfo, StreamCallbackFlags) -> StreamCallbackResult + 'a;
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+   = note: `#[warn(bare_trait_objects)]` (part of `#[warn(rust_2021_compatibility)]`) on by default
+help: if this is a dyn-compatible trait, use `dyn`
+   |
+32 | pub type StreamCallback<'a, I, O> = dyn FnMut(&[I], &mut [O], StreamTimeInfo, StreamCallbackFlags) -> StreamCallbackResult + 'a;
+   |                                     +++
+
+warning: trait objects without an explicit `dyn` are deprecated
+  --> src/stream.rs:35:39
+   |
+35 | pub type StreamFinishedCallback<'a> = FnMut() + 'a;
+   |                                       ^^^^^^^^^^^^
+   |
+   = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+help: if this is a dyn-compatible trait, use `dyn`
+   |
+35 | pub type StreamFinishedCallback<'a> = dyn FnMut() + 'a;
+   |                                       +++
+
+12:04:14|RAP|INFO|: ================================
+12:04:14|RAP|INFO|: Aliases found: {DefId(2:2093 ~ core[3c22]::intrinsics::write_bytes): MopFnAliasPairs { arg_size: 3, alias_set: {} }, DefId(0:88 ~ portaudio_rs[edc0]::stream::{impl#7}::is_stopped): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:239 ~ portaudio_rs[edc0]::stream::{impl#16}::clone): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:36854 ~ core[3c22]::ptr::write_bytes::precondition_check): MopFnAliasPairs { arg_size: 3, alias_set: {} }, DefId(0:264 ~ portaudio_rs[edc0]::stream::{impl#18}::all::dummy::all): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(1:4073 ~ std[a281]::io::Write::write_fmt): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 2, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 2, rhs_fields: [1] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(2:14288 ~ core[3c22]::slice::raw::from_raw_parts_mut): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:100 ~ portaudio_rs[edc0]::stream::{impl#7}::info): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:402 ~ portaudio_rs[edc0]::stream::{impl#55}::clone): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:188 ~ portaudio_rs[edc0]::device::get_default_output_index): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:339 ~ portaudio_rs[edc0]::stream::{impl#35}::from_bits): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:137 ~ alloc[9d17]::alloc::{impl#0}::alloc_impl): MopFnAliasPairs { arg_size: 3, alias_set: {} }, DefId(0:364 ~ portaudio_rs[edc0]::stream::{impl#41}::from_iter): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:150 ~ portaudio_rs[edc0]::hostapi::{impl#1}::from_ll): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [1], right_local: 1, rhs_fields: [2] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:301 ~ portaudio_rs[edc0]::stream::{impl#28}::assert_receiver_is_total_eq): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:87 ~ portaudio_rs[edc0]::stream::{impl#7}::close): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:15697 ~ core[3c22]::time::{impl#0}::as_secs): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:2998 ~ core[3c22]::ptr::null): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(2:14438 ~ core[3c22]::slice::{impl#0}::as_ptr): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:200 ~ portaudio_rs[edc0]::util::duration_to_pa_time): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:1865 ~ core[3c22]::intrinsics::arith_offset): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:376 ~ portaudio_rs[edc0]::stream::{impl#47}::clone): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:162 ~ portaudio_rs[edc0]::hostapi::get_info): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:99 ~ portaudio_rs[edc0]::stream::{impl#7}::time): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:338 ~ portaudio_rs[edc0]::stream::{impl#35}::bits): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:124 ~ portaudio_rs[edc0]::pa::terminate): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:275 ~ portaudio_rs[edc0]::stream::{impl#18}::toggle): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:61 ~ portaudio_rs[edc0]::stream::{impl#3}::sample_format): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:187 ~ portaudio_rs[edc0]::device::get_default_input_index): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:86 ~ portaudio_rs[edc0]::stream::{impl#7}::abort): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:6307 ~ core[3c22]::ffi::c_str::{impl#5}::from_ptr): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:325 ~ portaudio_rs[edc0]::stream::{impl#34}::fmt::dummy::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:111 ~ portaudio_rs[edc0]::stream::is_format_supported): MopFnAliasPairs { arg_size: 3, alias_set: {MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(0:48 ~ portaudio_rs[edc0]::stream::stream_callback): MopFnAliasPairs { arg_size: 6, alias_set: {MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [], right_local: 6, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:350 ~ portaudio_rs[edc0]::stream::{impl#36}::bitor): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(1:4071 ~ std[a281]::io::Write::write_all): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:287 ~ portaudio_rs[edc0]::stream::{impl#22}::sub): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:199 ~ portaudio_rs[edc0]::util::pa_time_to_duration): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:85 ~ alloc[9d17]::raw_vec::{impl#4}::with_capacity_in): MopFnAliasPairs { arg_size: 3, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(0:161 ~ portaudio_rs[edc0]::hostapi::get_default_index::{closure#0}): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:98 ~ portaudio_rs[edc0]::stream::{impl#7}::cpu_load): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:186 ~ portaudio_rs[edc0]::device::get_count::{closure#0}): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:274 ~ portaudio_rs[edc0]::stream::{impl#18}::remove): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(3:8454 ~ alloc[9d17]::vec::{impl#1}::set_len): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:362 ~ portaudio_rs[edc0]::stream::{impl#40}::not): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:123 ~ portaudio_rs[edc0]::pa::initialize): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:299 ~ portaudio_rs[edc0]::stream::{impl#27}::eq): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:85 ~ portaudio_rs[edc0]::stream::{impl#7}::stop): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:110 ~ portaudio_rs[edc0]::stream::{impl#9}::to_ll): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:47 ~ portaudio_rs[edc0]::stream::{impl#0}::from_ll): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:14285 ~ core[3c22]::slice::raw::from_raw_parts): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:198 ~ portaudio_rs[edc0]::util::to_pa_result): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:160 ~ portaudio_rs[edc0]::hostapi::get_default_index): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:97 ~ portaudio_rs[edc0]::stream::{impl#7}::read): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(2:51009 ~ core[3c22]::slice::raw::from_raw_parts_mut::precondition_check): MopFnAliasPairs { arg_size: 4, alias_set: {} }, DefId(0:336 ~ portaudio_rs[edc0]::stream::{impl#35}::all::dummy::all): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:273 ~ portaudio_rs[edc0]::stream::{impl#18}::insert): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:59 ~ portaudio_rs[edc0]::stream::{impl#2}::sample_format): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:122 ~ portaudio_rs[edc0]::pa::version_text): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:185 ~ portaudio_rs[edc0]::device::get_count): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:84 ~ portaudio_rs[edc0]::stream::{impl#7}::start): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:11402 ~ core[3c22]::result::{impl#0}::map): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }, MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(0:499 ~ portaudio_rs[edc0]::pa::{impl#8}::clone): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:146 ~ alloc[9d17]::alloc::exchange_malloc): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:373 ~ portaudio_rs[edc0]::stream::{impl#45}::assert_receiver_is_total_eq): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(1:3817 ~ std[a281]::io::stdio::stderr): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:310 ~ portaudio_rs[edc0]::stream::{impl#33}::hash): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:96 ~ portaudio_rs[edc0]::stream::{impl#7}::write): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:51008 ~ core[3c22]::slice::raw::from_raw_parts::precondition_check): MopFnAliasPairs { arg_size: 4, alias_set: {} }, DefId(0:159 ~ portaudio_rs[edc0]::hostapi::get_count::{closure#0}): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:121 ~ portaudio_rs[edc0]::pa::version): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:272 ~ portaudio_rs[edc0]::stream::{impl#18}::contains): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:12232 ~ core[3c22]::fmt::rt::{impl#0}::new_debug): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:184 ~ portaudio_rs[edc0]::device::{impl#0}::from_ll): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [1] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:83 ~ portaudio_rs[edc0]::stream::{impl#7}::open): MopFnAliasPairs { arg_size: 6, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }, MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }, MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [], right_local: 6, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }, MopAliasPair { fact: AliasPair { left_local: 2, lhs_fields: [], right_local: 6, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(0:347 ~ portaudio_rs[edc0]::stream::{impl#35}::toggle): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:284 ~ portaudio_rs[edc0]::stream::{impl#21}::bitand): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:12395 ~ core[3c22]::fmt::{impl#12}::write_fmt): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [1], right_local: 2, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(2:14396 ~ core[3c22]::slice::{impl#0}::len): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:95 ~ portaudio_rs[edc0]::stream::{impl#7}::num_write_available::{closure#0}): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:246 ~ portaudio_rs[edc0]::stream::{impl#17}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:6316 ~ core[3c22]::ffi::c_str::{impl#5}::to_bytes): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(1:3992 ~ std[a281]::io::default_write_fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:271 ~ portaudio_rs[edc0]::stream::{impl#18}::intersects): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(3:8451 ~ alloc[9d17]::vec::{impl#1}::as_mut_ptr): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:359 ~ portaudio_rs[edc0]::stream::{impl#39}::sub): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:57 ~ portaudio_rs[edc0]::stream::{impl#1}::sample_format): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:548 ~ portaudio_rs[edc0]::hostapi::{impl#5}::clone): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:158 ~ portaudio_rs[edc0]::hostapi::get_count): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(2:12344 ~ core[3c22]::fmt::{impl#6}::as_statically_known_str): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [1] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [0] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:107 ~ portaudio_rs[edc0]::stream::{impl#8}::drop): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:36810 ~ core[3c22]::ptr::non_null::{impl#3}::new_unchecked::precondition_check): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:346 ~ portaudio_rs[edc0]::stream::{impl#35}::remove): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:371 ~ portaudio_rs[edc0]::stream::{impl#44}::eq): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:308 ~ portaudio_rs[edc0]::stream::{impl#32}::cmp): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:94 ~ portaudio_rs[edc0]::stream::{impl#7}::num_write_available): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:12331 ~ core[3c22]::fmt::{impl#4}::new): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [1], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:157 ~ portaudio_rs[edc0]::hostapi::get_last_error): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:270 ~ portaudio_rs[edc0]::stream::{impl#18}::is_all): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:257 ~ portaudio_rs[edc0]::stream::{impl#18}::all): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:345 ~ portaudio_rs[edc0]::stream::{impl#35}::insert): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:156 ~ portaudio_rs[edc0]::hostapi::{impl#2}::from_ll): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [1], right_local: 1, rhs_fields: [2] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:93 ~ portaudio_rs[edc0]::stream::{impl#7}::num_read_available::{closure#0}): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:269 ~ portaudio_rs[edc0]::stream::{impl#18}::is_empty): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:671 ~ alloc[9d17]::boxed::{impl#0}::new): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(0:231 ~ portaudio_rs[edc0]::stream::{impl#13}::clone): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:382 ~ portaudio_rs[edc0]::stream::{impl#50}::hash): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:2324 ~ core[3c22]::mem::forget): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:256 ~ portaudio_rs[edc0]::stream::{impl#18}::empty): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(2:12342 ~ core[3c22]::fmt::{impl#6}::from_str): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:344 ~ portaudio_rs[edc0]::stream::{impl#35}::contains): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:495 ~ portaudio_rs[edc0]::pa::{impl#5}::eq): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:281 ~ portaudio_rs[edc0]::stream::{impl#20}::bitxor): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:130 ~ portaudio_rs[edc0]::pa::{impl#2}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:306 ~ portaudio_rs[edc0]::stream::{impl#31}::partial_cmp): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:92 ~ portaudio_rs[edc0]::stream::{impl#7}::num_read_available): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:8423 ~ alloc[9d17]::vec::{impl#0}::with_capacity): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:394 ~ portaudio_rs[edc0]::stream::{impl#52}::clone): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:268 ~ portaudio_rs[edc0]::stream::{impl#18}::from_bits_truncate): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:356 ~ portaudio_rs[edc0]::stream::{impl#38}::bitand): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:142 ~ portaudio_rs[edc0]::hostapi::{impl#0}::from_u32): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:318 ~ portaudio_rs[edc0]::stream::{impl#34}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:343 ~ portaudio_rs[edc0]::stream::{impl#35}::intersects): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(3:204 ~ alloc[9d17]::borrow::{impl#3}::into_owned): MopFnAliasPairs { arg_size: 1, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 1, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(0:91 ~ portaudio_rs[edc0]::stream::{impl#7}::is_active::{closure#0}): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:267 ~ portaudio_rs[edc0]::stream::{impl#18}::from_bits): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:141 ~ portaudio_rs[edc0]::hostapi::{impl#0}::to_api_index::{closure#0}): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:292 ~ portaudio_rs[edc0]::stream::{impl#24}::from_iter): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:78 ~ portaudio_rs[edc0]::stream::{impl#6}::open_default): MopFnAliasPairs { arg_size: 5, alias_set: {} }, DefId(0:380 ~ portaudio_rs[edc0]::stream::{impl#49}::cmp): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:191 ~ portaudio_rs[edc0]::device::get_from_host_api_device_index::{closure#0}): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:342 ~ portaudio_rs[edc0]::stream::{impl#35}::is_all): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:128 ~ portaudio_rs[edc0]::pa::{impl#1}::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: false, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }, MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:65 ~ portaudio_rs[edc0]::stream::{impl#5}::sample_format): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(2:15700 ~ core[3c22]::time::{impl#0}::subsec_nanos): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:16304 ~ core[3c22]::alloc::Allocator::allocate_zeroed): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:304 ~ portaudio_rs[edc0]::stream::{impl#30}::clone): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:90 ~ portaudio_rs[edc0]::stream::{impl#7}::is_active): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:329 ~ portaudio_rs[edc0]::stream::{impl#35}::all): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:115 ~ portaudio_rs[edc0]::stream::{impl#10}::from_ll): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:266 ~ portaudio_rs[edc0]::stream::{impl#18}::bits): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:140 ~ portaudio_rs[edc0]::hostapi::{impl#0}::to_api_index): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:253 ~ portaudio_rs[edc0]::stream::{impl#17}::fmt::dummy::fmt): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:102 ~ portaudio_rs[edc0]::stream::{impl#7}::unset_finished_callback): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:341 ~ portaudio_rs[edc0]::stream::{impl#35}::is_empty): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(2:16278 ~ core[3c22]::alloc::layout::{impl#0}::repeat): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:278 ~ portaudio_rs[edc0]::stream::{impl#19}::bitor): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:190 ~ portaudio_rs[edc0]::device::get_from_host_api_device_index): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:89 ~ portaudio_rs[edc0]::stream::{impl#7}::is_stopped::{closure#0}): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(2:3000 ~ core[3c22]::ptr::null_mut): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(0:328 ~ portaudio_rs[edc0]::stream::{impl#35}::empty): MopFnAliasPairs { arg_size: 0, alias_set: {} }, DefId(2:2786 ~ core[3c22]::ptr::const_ptr::{impl#0}::is_null): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:51 ~ portaudio_rs[edc0]::stream::stream_finished_callback): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:353 ~ portaudio_rs[edc0]::stream::{impl#37}::bitxor): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(1:3344 ~ std[a281]::io::error::repr_bitpacked::decode_repr): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 1, rhs_fields: [] }, lhs_may_drop: false, lhs_need_drop: false, rhs_may_drop: true, rhs_need_drop: false }} }, DefId(0:290 ~ portaudio_rs[edc0]::stream::{impl#23}::not): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(3:88 ~ alloc[9d17]::raw_vec::{impl#4}::try_allocate_in): MopFnAliasPairs { arg_size: 4, alias_set: {MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 3, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }, MopAliasPair { fact: AliasPair { left_local: 0, lhs_fields: [0], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: false, rhs_need_drop: false }} }, DefId(0:378 ~ portaudio_rs[edc0]::stream::{impl#48}::partial_cmp): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:101 ~ portaudio_rs[edc0]::stream::{impl#7}::set_finished_callback): MopFnAliasPairs { arg_size: 2, alias_set: {MopAliasPair { fact: AliasPair { left_local: 1, lhs_fields: [0], right_local: 2, rhs_fields: [] }, lhs_may_drop: true, lhs_need_drop: true, rhs_may_drop: true, rhs_need_drop: true }} }, DefId(2:2836 ~ core[3c22]::ptr::const_ptr::{impl#0}::is_aligned_to): MopFnAliasPairs { arg_size: 2, alias_set: {} }, DefId(0:189 ~ portaudio_rs[edc0]::device::get_info): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:340 ~ portaudio_rs[edc0]::stream::{impl#35}::from_bits_truncate): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:126 ~ portaudio_rs[edc0]::pa::{impl#0}::from_i32): MopFnAliasPairs { arg_size: 1, alias_set: {} }, DefId(0:63 ~ portaudio_rs[edc0]::stream::{impl#4}::sample_format): MopFnAliasPairs { arg_size: 0, alias_set: {} }}
+12:04:14|RAP|INFO|: Find a dangling pointer 6 during unwinding; add to record.
+12:04:14|RAP|INFO|: Find a dangling pointer 6 during unwinding; add to record.
+12:04:14|RAP|INFO|: Find a dangling pointer 6 during unwinding; add to record.
+12:04:14|RAP|INFO|: Find a dangling pointer 6 during unwinding; add to record.
+12:04:14|RAP|INFO|: Find a dangling pointer 6 during unwinding; add to record.
+12:04:14|RAP|INFO|: Find a dangling pointer 6 during unwinding; add to record.
+12:04:14|RAP|INFO|: Find a dangling pointer 6 during unwinding; add to record.
+12:04:14|RAP|INFO|: Find a dangling pointer 6 during unwinding; add to record.
+12:04:14|RAP|INFO|: Find a dangling pointer 6 during unwinding; add to record.
+12:04:14|RAP|WARN|: Dangling pointer detected during unwinding in function "stream_callback"
+warning: Dangling pointer detected during unwinding.
+   --> src/stream.rs:112:1
+    |
+112 | / extern "C" fn stream_callback<I, O>(input: *const c_void,
+113 | |                                     output: *mut c_void,
+114 | |                                     frame_count: ::libc::c_ulong,
+115 | |                                     time_info: *const ll::PaStreamCallbackTimeInfo,
+116 | |                                     status_flags: ll::PaStreamCallbackFlags,
+117 | |                                     user_data: *mut c_void) -> ::libc::c_int
+118 | | {
+119 | |     // TODO: use Box::from_raw once it is stable
+120 | |     let mut stream_data: Box<StreamUserData<I, O>> = unsafe { mem::transmute(user_data) };
+121 | |
+122 | |     let input_buffer: &[I] = unsafe
+123 | |     {
+124 | |         ::std::slice::from_raw_parts(input as *const I, frame_count as usize * stream_data.num_input as usize)
+125 | |     };
+126 | |     let output_buffer: &mut [O] = unsafe
+127 | |     {
+128 | |         ::std::slice::from_raw_parts_mut(output as *mut O, frame_count as usize * stream_data.num_output as usize)
+129 | |     };
+130 | |
+131 | |     let flags = StreamCallbackFlags::from_bits_truncate(status_flags as u64);
+132 | |
+133 | |     assert!(!time_info.is_null());
+134 | |     let time_info_ll = unsafe {  &*time_info };
+135 | |     let timeinfo = StreamTimeInfo::from_ll(time_info_ll);
+136 | |
+137 | |     let result = match stream_data.callback
+138 | |     {
+139 | |         Some(ref mut f) => (*f)(input_buffer, output_buffer, timeinfo, flags),
+140 | |         None => StreamCallbackResult::Abort,
+141 | |     };
+142 | |
+143 | |     mem::forget(stream_data);
+144 | |
+145 | |     result as i32
+146 | | }
+    | |_- Dangling pointer (confidence 99%): Location in file src/stream.rs line 112.
+    | MIR detail: Value _7(stream_data, src/stream.rs:120) and _6(user_data, src/stream.rs:117) are alias.
+    | MIR detail: _7(stream_data, src/stream.rs:120) is dropped at BB17(src/stream.rs:146); _6(user_data, src/stream.rs:117) became dangling.
+    |
+12:04:14|RAP|INFO|: Find a dangling pointer 1 during unwinding; add to record.
+12:04:14|RAP|WARN|: Dangling pointer detected during unwinding in function "stream_finished_callback"
+warning: Dangling pointer detected during unwinding.
+   --> src/stream.rs:148:1
+    |
+148 | / extern "C" fn stream_finished_callback<I, O>(user_data: *mut c_void)
+149 | | {
+150 | |     // TODO: use Box::from_raw once it is stable
+151 | |     let mut stream_data: Box<StreamUserData<I, O>> = unsafe { mem::transmute(user_data) };
+152 | |     match stream_data.finished_callback
+153 | |     {
+154 | |         Some(ref mut f) => (*f)(),
+155 | |         None => {},
+156 | |     };
+157 | |
+158 | |     mem::forget(stream_data);
+159 | | }
+    | |_- Dangling pointer (confidence 99%): Location in file src/stream.rs line 148.
+    | MIR detail: Value _2(stream_data, src/stream.rs:151) and _1(user_data, src/stream.rs:148) are alias.
+    | MIR detail: _2(stream_data, src/stream.rs:151) is dropped at BB8(src/stream.rs:159); _1(user_data, src/stream.rs:148) became dangling.
+    |
+12:04:14|RAP|WARN|: Find a use-after-free bug TyBug { drop_spot: LocalSpot { bb: Some(26), local: Some(28) }, trigger_info: LocalSpot { bb: Some(28), local: Some(2) }, prop_chain: [89, 2], span: src/stream.rs:330:5: 330:6 (#0), confidence: 50 }; add to records
+12:04:14|RAP|WARN|: Find a use-after-free bug TyBug { drop_spot: LocalSpot { bb: Some(7), local: Some(18) }, trigger_info: LocalSpot { bb: Some(29), local: Some(1) }, prop_chain: [89, 1], span: src/stream.rs:330:5: 330:6 (#0), confidence: 50 }; add to records
+12:04:14|RAP|WARN|: Use-after-free detected in function "open"
+warning: Use-after-free detected.
+   --> src/stream.rs:330:5
+    |
+273 | pub fn open(input: Option<StreamParameters<I>>,
+274 |                 output: Option<StreamParameters<O>>,
+275 |                 sample_rate: f64,
+276 |                 frames_per_buffer: u64,
+277 |                 flags: StreamFlags,
+278 |                 callback: Option<Box<StreamCallback<'a, I, O>>>)
+279 |                -> Result<Stream<'a, I, O>, PaError>
+280 |     {
+281 |         let callback_pointer = match callback
+282 |         {
+283 |             Some(_) => Some(stream_callback::<I, O> as StreamCallbackType),
+284 |             None => None,
+285 |         };
+286 |
+287 |         let input_cnt; let input_obj; let input_ptr;
+288 |         let output_cnt; let output_obj; let output_ptr;
+289 |         match input {
+290 |             Some(sp) => { input_cnt = sp.channel_count; input_obj = sp.to_ll(); input_ptr = &input_obj as *const _ },
+291 |             None => { input_cnt = 0; input_ptr = ptr::null() },
+292 |         };
+293 |         match output {
+294 |             Some(sp) => { output_cnt = sp.channel_count; output_obj = sp.to_ll(); output_ptr = &output_obj as *const _ },
+295 |             None => { output_cnt = 0; output_ptr = ptr::null() },
+296 |         };
+297 |
+298 |         let mut user_data = Box::new(StreamUserData
+299 |         {
+300 |             num_input: input_cnt,
+301 |             num_output: output_cnt,
+302 |             callback: callback,
+303 |             finished_callback: None,
+304 |         });
+305 |
+306 |         let mut pa_stream = ::std::ptr::null_mut();
+307 |         let pointer_for_callback: *mut c_void = &mut *user_data as *mut StreamUserData<I, O> as *mut c_void;
+308 |
+309 |         let result = unsafe
+310 |         {
+311 |             ll::Pa_OpenStream(&mut pa_stream,
+312 |                               input_ptr,
+313 |                               output_ptr,
+314 |                               sample_rate,
+315 |                               frames_per_buffer as c_ulong,
+316 |                               flags.bits as c_ulong,
+317 |                               callback_pointer,
+318 |                               pointer_for_callback)
+319 |         };
+320 |
+321 |         match to_pa_result(result)
+322 |         {
+323 |             Ok(()) => Ok(Stream { pa_stream: pa_stream,
+324 |                                   user_data: user_data,
+325 |                                   inputs: input_cnt,
+326 |                                   outputs: output_cnt,
+327 |                       }),
+328 |             Err(v) => Err(v),
+329 |         }
+330 |     }
+    |     - Use-after-free (confidence 50%): Location in file src/stream.rs line 330.
+    | MIR detail: Value _18(sp, src/stream.rs:290) and _1(input, src/stream.rs:273) are alias.
+    | MIR detail: _18(sp, src/stream.rs:290) is dropped at BB7(src/stream.rs:290); _1(input, src/stream.rs:273) is used at BB29(src/stream.rs:273).
+    |
+warning: Use-after-free detected.
+   --> src/stream.rs:330:5
+    |
+273 | pub fn open(input: Option<StreamParameters<I>>,
+274 |                 output: Option<StreamParameters<O>>,
+275 |                 sample_rate: f64,
+276 |                 frames_per_buffer: u64,
+277 |                 flags: StreamFlags,
+278 |                 callback: Option<Box<StreamCallback<'a, I, O>>>)
+279 |                -> Result<Stream<'a, I, O>, PaError>
+280 |     {
+281 |         let callback_pointer = match callback
+282 |         {
+283 |             Some(_) => Some(stream_callback::<I, O> as StreamCallbackType),
+284 |             None => None,
+285 |         };
+286 |
+287 |         let input_cnt; let input_obj; let input_ptr;
+288 |         let output_cnt; let output_obj; let output_ptr;
+289 |         match input {
+290 |             Some(sp) => { input_cnt = sp.channel_count; input_obj = sp.to_ll(); input_ptr = &input_obj as *const _ },
+291 |             None => { input_cnt = 0; input_ptr = ptr::null() },
+292 |         };
+293 |         match output {
+294 |             Some(sp) => { output_cnt = sp.channel_count; output_obj = sp.to_ll(); output_ptr = &output_obj as *const _ },
+295 |             None => { output_cnt = 0; output_ptr = ptr::null() },
+296 |         };
+297 |
+298 |         let mut user_data = Box::new(StreamUserData
+299 |         {
+300 |             num_input: input_cnt,
+301 |             num_output: output_cnt,
+302 |             callback: callback,
+303 |             finished_callback: None,
+304 |         });
+305 |
+306 |         let mut pa_stream = ::std::ptr::null_mut();
+307 |         let pointer_for_callback: *mut c_void = &mut *user_data as *mut StreamUserData<I, O> as *mut c_void;
+308 |
+309 |         let result = unsafe
+310 |         {
+311 |             ll::Pa_OpenStream(&mut pa_stream,
+312 |                               input_ptr,
+313 |                               output_ptr,
+314 |                               sample_rate,
+315 |                               frames_per_buffer as c_ulong,
+316 |                               flags.bits as c_ulong,
+317 |                               callback_pointer,
+318 |                               pointer_for_callback)
+319 |         };
+320 |
+321 |         match to_pa_result(result)
+322 |         {
+323 |             Ok(()) => Ok(Stream { pa_stream: pa_stream,
+324 |                                   user_data: user_data,
+325 |                                   inputs: input_cnt,
+326 |                                   outputs: output_cnt,
+327 |                       }),
+328 |             Err(v) => Err(v),
+329 |         }
+330 |     }
+    |     - Use-after-free (confidence 50%): Location in file src/stream.rs line 330.
+    | MIR detail: Value _28(sp, src/stream.rs:294) and _2(output, src/stream.rs:274) are alias.
+    | MIR detail: _28(sp, src/stream.rs:294) is dropped at BB26(src/stream.rs:294); _2(output, src/stream.rs:274) is used at BB28(src/stream.rs:330).
+    |
+12:04:14|RAP|WARN|: Find a use-after-free bug TyBug { drop_spot: LocalSpot { bb: Some(10), local: Some(19) }, trigger_info: LocalSpot { bb: Some(21), local: Some(2) }, prop_chain: [39, 2], span: src/stream.rs:551:1: 551:2 (#0), confidence: 50 }; add to records
+12:04:14|RAP|WARN|: Find a use-after-free bug TyBug { drop_spot: LocalSpot { bb: Some(4), local: Some(10) }, trigger_info: LocalSpot { bb: Some(18), local: Some(1) }, prop_chain: [39, 1], span: src/stream.rs:551:1: 551:2 (#0), confidence: 50 }; add to records
+12:04:14|RAP|WARN|: Use-after-free detected in function "is_format_supported"
+warning: Use-after-free detected.
+   --> src/stream.rs:551:1
+    |
+537 | pub fn is_format_supported<I: SampleType, O: SampleType>(input: Option<StreamParameters<I>>, output: Option<StreamParameters<O>>, s...
+538 | {
+539 |     let input_obj; let input_ptr;
+540 |     let output_obj; let output_ptr;
+541 |     match input {
+542 |         Some(sp) => { input_obj = sp.to_ll(); input_ptr = &input_obj as *const _ },
+543 |         None => input_ptr = ptr::null(),
+544 |     };
+545 |     match output {
+546 |         Some(sp) => { output_obj = sp.to_ll(); output_ptr = &output_obj as *const _ },
+547 |         None => output_ptr = ptr::null(),
+548 |     };
+549 |
+550 |     to_pa_result(unsafe { ll::Pa_IsFormatSupported(input_ptr, output_ptr, sample_rate) })
+551 | }
+    | - Use-after-free (confidence 50%): Location in file src/stream.rs line 551.
+    | MIR detail: Value _10(sp, src/stream.rs:542) and _1(input, src/stream.rs:537) are alias.
+    | MIR detail: _10(sp, src/stream.rs:542) is dropped at BB4(src/stream.rs:542); _1(input, src/stream.rs:537) is used at BB18(src/stream.rs:537).
+    |
+warning: Use-after-free detected.
+   --> src/stream.rs:551:1
+    |
+537 | pub fn is_format_supported<I: SampleType, O: SampleType>(input: Option<StreamParameters<I>>, output: Option<StreamParameters<O>>, s...
+538 | {
+539 |     let input_obj; let input_ptr;
+540 |     let output_obj; let output_ptr;
+541 |     match input {
+542 |         Some(sp) => { input_obj = sp.to_ll(); input_ptr = &input_obj as *const _ },
+543 |         None => input_ptr = ptr::null(),
+544 |     };
+545 |     match output {
+546 |         Some(sp) => { output_obj = sp.to_ll(); output_ptr = &output_obj as *const _ },
+547 |         None => output_ptr = ptr::null(),
+548 |     };
+549 |
+550 |     to_pa_result(unsafe { ll::Pa_IsFormatSupported(input_ptr, output_ptr, sample_rate) })
+551 | }
+    | - Use-after-free (confidence 50%): Location in file src/stream.rs line 551.
+    | MIR detail: Value _19(sp, src/stream.rs:546) and _2(output, src/stream.rs:537) are alias.
+    | MIR detail: _19(sp, src/stream.rs:546) is dropped at BB10(src/stream.rs:546); _2(output, src/stream.rs:537) is used at BB21(src/stream.rs:551).
+    |
+warning: `portaudio-rs` (lib) generated 6 warnings (1 duplicate) (run `cargo fix --lib -p portaudio-rs` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.98s
